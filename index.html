@@ -234,7 +234,7 @@ function zGlintIcon(id,x,y,s){let e=GM[id];if(!e||e.s!==IMG[id]){const m=documen
  const t=performance.now()/1000,o1=Math.floor(t*7),o2=Math.floor(t*9),D=ZID.data;
  for(let py=0;py<16;py++)for(let px=0;px<16;px++){const k=(py*16+px)*4;if(e.a[k+3]<40){D[k+3]=0;continue}const i1=(((px*2+o1)&63)+((py*2+(o1>>1))&63)*64)*4,i2=((((px*3+64-o2)&63))+((py*3+o2)&63)*64)*4;D[k]=(GLD[i1]+GLD[i2])*.3;D[k+1]=(GLD[i1+1]+GLD[i2+1])*.3;D[k+2]=(GLD[i1+2]+GLD[i2+2])*.3;D[k+3]=255}
  zgx.putImageData(ZID,0,0);g2.imageSmoothingEnabled=false;g2.globalCompositeOperation='lighter';g2.drawImage(zgt,x,y,16*s,16*s);g2.globalCompositeOperation='source-over'}
-const glk=k=>k?ZG.has(k=='chest'?'plate':zb(k)):false;
+const glk=k=>k?GLID.has(ID[k=='chest'?'plate':zb(k)]):false;
 function zGlintSlots(){const mark=(e,k)=>{if(!e)return;const img=e.querySelector('img');if(img&&glk(k)&&GLON()){e.classList.add('ench');e.style.setProperty('--m',"url('"+img.src+"')")}else e.classList.remove('ench')};
  document.querySelectorAll('#hbx .sl').forEach((e,i)=>mark(e,HB[i]));document.querySelectorAll('#mhb .sl').forEach((e,i)=>mark(e,MI[i]));mark($('ohslot'),OH);document.querySelectorAll('#inv [data-p]').forEach(e=>mark(e,e.dataset.p));document.querySelectorAll('#arm .sl').forEach(e=>mark(e,'plate'))}
 function zCur(){const a=$('cur'),b=$('cur2');if(!b)return;const on=GLON()&&cur&&glk(cur.k)&&a.style.display!='none';b.style.display=on?'block':'none';if(on){b.style.left=a.style.left;b.style.top=a.style.top;b.style.setProperty('--m',"url('"+a.src+"')")}}
@@ -327,10 +327,10 @@ try{const q=JSON.parse(localStorage.getItem('sdk'));if(q){perf=q.perf?1:0;if(q.r
 cam.fov=fov;cam.updateProjectionMatrix();
 {const OKK=['spear','mace','mace2','flint','rail','cart','wind','firework','chest','sword','axe','pearl','totem','gcarrot','spot','stpot','hpot','steak','helm','plate','elytra','legs','boots','xp','xq','dsword','daxe','gapple','shield','bow','crossbow','arrow','frpot','pick','shulker'],fx=k=>k=='carrot'?'gcarrot':(k&&OKK.includes(String(k).split(/[#*]/)[0]))?k:null;HB=HB.map(fx);OH=fx(OH)}
 const DL={spear:23,mace:33.3,mace2:33.3,wind:5,sword:12.5,axe:20,dsword:12.5,daxe:20},D=k=>DL[k]||5,res=x=>x=='chest'?(chest=='elytra'?'plate':'elytra'):x?String(x).split(/[#*]/)[0]:null,itemKey=i=>res(HB[i]),offK=()=>res(OH),hk=()=>itemKey(sel),iid=i=>{const k=itemKey(i);return k?zIc(k,i===sel):-1};
-const GV='cart-2026.11.30b';var MPQ=0,mpBad='',ARW=[],HS={},XPV=0,ARID=0,BRN=0,PBU=0,CRT=[],RLS=new Map(),FRS=new Map(),CTID=0;let CBL=0,bwHand=null,bwK=null,bwT=0,ticker=40,lastK=itemKey(0),delay=D(itemKey(0));
+const GV='cart-2026.12.01a';var MPQ=0,mpBad='',ARW=[],HS={},XPV=0,ARID=0,BRN=0,PBU=0,CRT=[],RLS=new Map(),FRS=new Map(),CTID=0;let CBL=0,bwHand=null,bwK=null,bwT=0,ticker=40,lastK=itemKey(0),delay=D(itemKey(0));
 let eatHand=null,eatT=0;const BF={f:20,s:20,eat:0,hs:0,far:0};
 function bLunge(){if(gm!='mace'||online||BT.lc===tk)return 1;if(BF.eat>0)return 0;if(BF.f<7)return 0;BT.lc=tk;const c=Math.min(BF.s,3);BF.s-=c;BF.f-=3-c;return 1}
-const fallMul=()=>gm=='mace'||gm=='cart'?1-Math.min(20,16+3*(MOD.ff!==undefined?MOD.ff:4))/25:gm=='sword'?.68:gm=='axe'||gm=='bow'?.36:.52; // Feather Falling IV (+ Protection IV in the mace duel, capped at 80%)
+const fallMul=()=>gm=='mace'||gm=='cart'?1-Math.min(20,16+3*(MOD.ff!==undefined?MOD.ff:4))/25:gm=='sword'?1-Math.min(20,4*(MOD.prot!==undefined?MOD.prot:2))/25:gm=='axe'||gm=='bow'?.36:.52; // Feather Falling IV (+ Protection IV in the mace duel, capped at 80%)
 const LDEF={neth:()=>({HB:['dsword','hpot','hpot','hpot','hpot','hpot','stpot','spot','stpot'],OH:'totem',MI:Array.from({length:27},(_,j)=>{const c=j%9+1;return j==0?'totem':j==1?'steak':j==2?'xp':j==3?'xq':c==8?'spot':c==7||c==9?'stpot':'hpot'})}),sword:()=>({HB:['dsword','daxe',null,null,null,null,null,null,null],OH:null,MI:[]}),mace:()=>({HB:['mace','wind','sword','axe','spear','pearl','totem','totem','gcarrot'],OH:'totem',MI:['mace2']}),axe:()=>({HB:['daxe','dsword','crossbow','bow','arrow',null,null,null,null],OH:'shield',MI:[]}),bow:()=>({HB:['bow','arrow',null,null,null,null,null,null,null],OH:null,MI:[]}),cart:()=>({HB:['sword','axe','bow','crossbow','flint','rail','pearl','gapple','cart'],OH:'totem',MI:Array.from({length:27},(_,i)=>{const c=i%9,r=(i/9)|0;return c==0?'stpot':c==1?'spot':c==2?'frpot':c==3&&r<3?['shulker#1','shulker#2','pick'][r]:c==8?['totem','totem','arrow'][r]:'cart'})})};
 let LO={sword:null,mace:null},HM={HB:null,OH:null};
 try{const q=JSON.parse(localStorage.getItem('sdl'));if(q&&typeof q=='object')for(const k in q)LO[k]=q[k]||null}catch(_){}
@@ -438,7 +438,7 @@ function atk(L,eye){PF.x+=.1;
   const t=rayBox(eye,L,N.p,.125);if(t>=2&&t<=4.5)hit(5*sc,.5,.3,L,'Jab '+p+'%'+tg);
   if(s>=1){if(lastK=='wind'&&tk<wcCD)return lg('Wind charge cooldown, '+(wcCD-tk)+' ticks left: lunge fails');
    const hl=Math.hypot(L[0],L[2]);
-   if(!P.gl&&food>=7&&hl>.05){const dx=L[0]/hl,dz=L[2]/hl,dot=P.v[0]*dx+P.v[2]*dz;const lv=(MOD.lun||3)*.458,lc=MOD.lun||3;if(dot<lv){P.v[0]+=dx*(lv-dot);P.v[2]+=dz*(lv-dot)}snd('lunge');const c=Math.min(sat,lc);sat-=c;food-=lc-c;if(sw)lg('LUNGE SWAP with the '+lastK+' bar')}}
+   if(LUN()>0&&!P.gl&&food>=7&&hl>.05){const dx=L[0]/hl,dz=L[2]/hl,dot=P.v[0]*dx+P.v[2]*dz;const lv=LUN()*.458,lc=LUN();if(dot<lv){P.v[0]+=dx*(lv-dot);P.v[2]+=dz*(lv-dot)}snd('lunge');const c=Math.min(sat,lc);sat-=c;food-=lc-c;if(sw)lg('LUNGE SWAP with the '+lastK+' bar')}}
   return}
  const ex=lastK=='spear',t=rayBox(eye,L,N.p,ex?.125:.1);if(t<0||t>(ex?4.5:3)){if(t>0)lg('Out of reach: '+t.toFixed(1)+' blocks, server judged reach '+(ex?4.5:3)+' ('+lastK+')');return}const rs=t>3?' (reach swap '+t.toFixed(1)+')':'';
  if(k=='mace'||k=='mace2'){const sm=air&&P.fall>1.5,fd=P.fall,bonus=sm?4*Math.min(fd,3)+2*Math.min(Math.max(fd-3,0),5)+Math.max(fd-8,0)+(k=='mace'?2.5*fd:0):0,dmg=((sw?baseDmg(lastK):6)*sc+bonus)*(crit?1.5:1);BRN=k=='mace2'?.6:0;
@@ -452,7 +452,7 @@ const DF=[
  {n:'Master',master:1,react:0,aim:.5,turn:1.6,noise:.004,space:2.9,strafe:1,sT:[8,18],ready:1,crit:1,retreat:.6,wtap:1,lead:.6,launch:.8,dodge:1,counter:.6,spd:1,dtap:1,dtd:1,air:1},
  {n:'Grandmaster',master:1,gm:1,react:0,aim:.5,turn:1.6,noise:.002,space:2.9,strafe:1,sT:[8,18],ready:1,crit:1,retreat:.6,wtap:1,lead:.7,launch:.9,dodge:1,counter:.7,spd:1,dtap:1,dtd:0,air:1}];
 const BT={yaw:Math.PI,pit:0,ticker:40,sd:1,sdT:0,wt:0,wc:0,lt:0,pend:0,hist:[],spr:0,sr:0,k:'sword',sw:0,pz:0,idle:0,last:'sword',ph:0,dash:0,car:'wind',lunge:0,far:0,post:0,hurt:-99,away:0,nl:0,pcd:0,pl:0,dg:0,cat:null,rt:0,pm:0,rl:0,fl:0,dt0:-99,dtl:-1,pe:0,shu:0,sht:0,shw:0,sy:0,sd0:0,hl:-99,fl2:0,gt:0,nr:-99},AXA=[{react:3,ld:2,aim:.25,turn:.3,noise:.025},{react:2,ld:2.2,aim:.35,turn:.45,noise:.012},{react:1,ld:1.5,aim:.45,turn:.8,noise:.005},{react:0,ld:.8,aim:.5,turn:1.3,noise:.002}],RGL=[5,3,2,2],RGH=[9,6,5,4],NP={h:19,s:4,t:8,k:16,ph:0,pk:null,cd:0,x:64,d:{h:407,c:592,l:555,b:481},hb:{h:5,s:1,t:2,x:0,k:0},sw:0,hold:0,lk:null,rs:0,rk:''},RS=[40,28,20,14],WD={sword:12.5,mace:33.3,spear:23,axe:20,hand:5,wind:5,hpot:5,spot:5,stpot:5,xp:5};
-const armorDmg=(d,pl,br=BRN,ex)=>{const n=pl?(AP.h?1:0)+(chest=='plate'?1:0)+(AP.l?1:0)+(AP.b?1:0):bn(),A=pl?(AP.h?armP('h'):0)+(chest=='plate'?armP('c'):0)+(AP.l?armP('l'):0)+(AP.b?armP('b'):0):ba();return d*(1-Math.min(20,Math.max(A*(1-br)/5,A*(1-br)-d/(2+n*(1-br)*(gm=='bow'?0:DIA()?.5:.75))))/25)*(gm=='cart'&&ex?1-(AP.l?(MOD.bp!==undefined?2*MOD.bp:8):0)/25:gm=='sword'?1-(MOD.prot?({3:.48,4:.64})[MOD.prot]:.32)*n/4:gm=='mace'||gm=='cart'||gm=='neth'||gm=='axe'||gm=='bow'?1-.64*n/4:1)};
+const armorDmg=(d,pl,br=BRN,ex)=>{const n=pl?(AP.h?1:0)+(chest=='plate'?1:0)+(AP.l?1:0)+(AP.b?1:0):bn(),A=pl?(AP.h?armP('h'):0)+(chest=='plate'?armP('c'):0)+(AP.l?armP('l'):0)+(AP.b?armP('b'):0):ba();return d*(1-Math.min(20,Math.max(A*(1-br)/5,A*(1-br)-d/(2+n*(1-br)*(gm=='bow'?0:DIA()?.5:.75))))/25)*(gm=='cart'&&ex?1-(AP.l?(MOD.bp!==undefined?2*MOD.bp:8):0)/25:gm=='sword'?1-(.16*(MOD.prot!==undefined?MOD.prot:2))*n/4:gm=='mace'||gm=='cart'||gm=='neth'||gm=='axe'||gm=='bow'?1-.64*n/4:1)};
 let pcd=0;const PRL=[],PRG=new T.SphereGeometry(.3,14,10),PRM=new T.MeshBasicMaterial({color:0x2fe0b8}),PKF=0,TO={p:{n:0,a:0,at:0,rg:0,fr:0},b:{n:0,a:0,at:0,rg:0,fr:0}};
 const inB=(p,e,m)=>Math.abs(p[0]-e.p[0])<.3+m&&Math.abs(p[2]-e.p[2])<.3+m&&p[1]>e.p[1]-.2&&p[1]<e.p[1]+2;
 function clrPrl(){PRL.forEach(w=>S.remove(w.m));PRL.length=0}
@@ -462,7 +462,7 @@ function takeP(d){const a=Math.min(TO.p.a,d);TO.p.a-=a;PHP=Math.max(0,PHP-(d-a))
 function takeB(d){const a=Math.min(TO.b.a,d);TO.b.a-=a;BHP=Math.max(0,BHP-(d-a))}
 const bEff=()=>BHP+TO.b.a,pearlOK=()=>bEff()>3.5;
 function ptot(){return HB.filter(x=>x=='totem').length+(OH=='totem'?1:0)+(gm=='cart'?MI.filter(x=>x=='totem').length:0)}
-function refillT(){const need=gm=='mace'||gm=='cart'?3:0;if(!need)return;let h=ptot();if(h<need&&!OH){OH='totem';h++}for(let i=0;i<9&&h<need;i++)if(!HB[i]){HB[i]='totem';h++}imgRev++}
+function refillT(){const need=gm=='mace'||gm=='cart'?(online&&MOD.tot!==undefined?MOD.tot:3):0;if(!need)return;let h=ptot();if(h<need&&!OH){OH='totem';h++}for(let i=0;i<9&&h<need;i++)if(!HB[i]){HB[i]='totem';h++}imgRev++}
 let popT=0;
 function pop(w,tag){const o=TO[w];if(tag=='void'||(online&&w!='p'))return 0;
  if(w=='p'){if(offK()=='totem')OH=null;else if(hk()=='totem')HB[sel]=null;else return 0;imgRev++;lastK=hk();popT=26;BT.dt0=tk;if(online)mpS.n.pop++}else{if(o.n<=0||BT.rt>0)return 0;o.n--;BT.rt=gm=='neth'?[24,16,12,9][Math.min(3,gd)]:([8,5,3,2,1,1][gd]||2)}
@@ -880,7 +880,7 @@ function nethAI(D,eb,dist,s,reach,air,falling){
  if(sw&&N.og&&D.crit&&!pTh&&dist<4.8&&s>=.25&&s<.6&&Math.random()<D.crit*.6)o.jump=1;
  else if(N.og&&dist>8&&g>=2&&Math.random()<.5)o.jump=1;
  return o}
-function enk(k){return k=='bow'?(gm=='bow'?['Infinity']:gm=='cart'?['Flame','Power V']:gm=='practice'?['Flame']:[]):k=='crossbow'?(gm=='cart'?['Quick Charge III']:gm=='practice'?['Quick Charge III']:[]):k=='sword'&&!shb(k)?[]:(ENK[k]||[])}
+function enk(key){const k=zb(key),L=enList(k);if(k=='spear')L.push('Jab 5 · reach 4.5 · hold use to charge');else if(k=='mace')L[1]='Wind Burst III · base 6 · smash from 1.5 blocks';else if(k=='mace2')L.push('Armour -60% · smash from 1.5 blocks');else if(k=='daxe')L.push('Axe · 9 damage · disables shields');return L}
 function awayYaw(){const q=Math.hypot(N.p[0]-P.p[0],N.p[2]-P.p[2])||1,c=v=>Math.max(-ARR*.68,Math.min(ARR*.68,v));return Math.atan2(-(c(N.p[0]+(N.p[0]-P.p[0])/q*12)-N.p[0]),-(c(N.p[2]+(N.p[2]-P.p[2])/q*12)-N.p[2]))}
 function botAI(){if(rd.st=='cage'){if(gm=='neth'&&!online)nethCage();return}
  if(rd.st!='fight')return;
@@ -1478,7 +1478,7 @@ function saveM(){try{localStorage.setItem('sdm',JSON.stringify({gm,gd}))}catch(_
 function setupMode(){if(!online)MOD={};const f=gm!='practice';cageFree();arenaBuild(gm=='practice'?0:gm=='mace'||gm=='cart'?44:gm=='bow'?32:22);zScale();zArmSet();
  if(fight&&HB0){HB=HB0.slice();OH=OH0;chest='elytra';HM={HB:null,OH:null};if(MI0)for(let i=0;i<27;i++)MI[i]=MI0[i];fight=0}
  if(f){HB0=HB.slice();OH0=OH;MI0=MI.slice()}
- fight=f?1:0;shieldOn=0;for(const i of[27,30,31,32])gm=='bow'||gm=='cart'||gm=='practice'?GLID.add(i):GLID.delete(i);for(const i of[28,33,34,35,36])gm=='cart'||gm=='practice'?GLID.add(i):GLID.delete(i);
+ fight=f?1:0;shieldOn=0;for(const i of[27,30,31,32])gm=='bow'||gm=='cart'||gm=='practice'?GLID.add(i):GLID.delete(i);for(const i of[28,33,34,35,36])gm=='cart'||gm=='practice'?GLID.add(i):GLID.delete(i);zGlintSync();
  if(LDEF[gm]){const d=LDEF[gm](),sv=okLO(LO[gm],d)?LO[gm]:d;HB=sv.HB.slice();OH=sv.OH;HM={HB:sv.HB.slice(),OH:sv.OH,MI:sv.MI?sv.MI.slice():null};chest='plate';if(gm=='mace')wb=1}
  sel=0;lastK=hk();delay=D(lastK);ticker=40;imgRev++;
  if(fight)resetRound(1);else{cageFree();rd.st='fight';rd.go=0;zReset();zClrXp();XPV=0;zClrCart();CBL=0;bwHand=null;bwT=0;zClrArw();spawn();PHP=20;BHP=20;food=20;sat=5;eatHand=null;eatT=0;P.p=[0,0,10];P.v=[0,0,0];P.pp=P.p.slice();P.fall=0;P.gl=0;P.inv=0;yaw=0;pit=0;WC.forEach(w=>S.remove(w.m));WC.length=0;clrPrl()}
@@ -1663,7 +1663,7 @@ try{const q=JSON.parse(localStorage.getItem('sdtr'));if(q)Object.assign(TRM.p,q)
 const trStr=()=>TRS.map(k=>TRM.p[k]?TRM.p[k].join('.'):'').join(',');
 function ttLines(key){const k=zb(key),L=[];if(!k)return L;const A=TA[k],tm=A?TRM.p[A[2]]:TFN[k]?TRM.p[k]:null;
  L.push([A?(gm=='bow'?'Iron ':DIA()?'Diamond ':'Netherite ')+TRN[A[2]].replace('Chestplate','Chestplate'):NAMES[k],TCl[k]||'w']);
- const en=k=='bow'&&gm=='practice'?['Flame']:k=='crossbow'&&gm=='practice'?['Quick Charge III']:k=='bow'&&gm=='cart'?['Flame','Power V']:k=='crossbow'&&gm=='cart'?['Quick Charge III']:k=='bow'&&gm=='bow'?['Infinity']:k=='pick'?['Efficiency V','Unbreaking III','Mending','Fortune III']:k=='spear'?['Lunge III']:k=='mace'?['Density V','Wind Burst III']:k=='mace2'?['Breach IV']:((k=='sword'||k=='axe')&&shb(k))?['Sharpness V']:k=='elytra'?['Mending','Unbreaking III']:A?[...(A[2]=='b'&&gm!='axe'&&gm!='sword'&&gm!='bow'?['Feather Falling IV']:[]),'Mending',(gm=='cart'&&A[2]=='l'?'Blast Protection IV':'Protection '+(gm=='sword'?'II':'IV')),'Unbreaking III']:[];
+ const en=enList(k);
  en.forEach(t=>L.push([t,'g']));
  if(tm){const c=TRC[tm[1]];L.push(['Upgrade:','g'],[' '+cap(tm[0])+(A?' Armor Trim':' Tool Trim'),c],[' '+cap(tm[1])+' Material',c])}
  if(TW[k])L.push(['','g'],['When in Main Hand:','g'],[' '+TW[k][0]+' Attack Damage','n'],[' '+(+(20/TW[k][1]).toFixed(2))+' Attack Speed','n']);
@@ -2002,7 +2002,7 @@ function tossSlot(ref,all){if(EK!='practice')return 0;const v=lget(LV,ref);if(!v
 function dropSel(L,eye,all){if(tossSlot(sel,all)){doSwing('main');imgRev++;lastK=hk()}}
 function curDrop(){if(!cur||cur.from===null||EK!='practice')return;const k=cur.k,b=zb(k);throwDrop(STK[b]?b:k,sn(k));setCur(null);resync()}
 // ===== stacks: a slot value is "item" or "item*count" (a plain counted item means a full default stack); each slot keeps its own count =====
-function defN(b){const g=EK!='practice'?EK:gm;return b=='arrow'?(g=='bow'?1:(g=='cart'||g=='practice')?64:6):b=='gapple'?(g=='cart'?16:5):(b=='steak'||b=='pearl'||b=='gcarrot')?16:64}
+function defN(b){const g=EK!='practice'?EK:gm;return b=='arrow'?(g=='bow'?1:(g=='cart'||g=='practice')?64:6):b=='gapple'?(g=='cart'?16:5):b=='pearl'&&g=='mace'?8:(b=='steak'||b=='pearl'||b=='gcarrot')?16:64}
 function sn(k){if(!k)return 0;const b=zb(k);if(!STK[b])return 1;const m=/\*(\d+)$/.exec(String(k));return m?+m[1]:defN(b)}
 function mkS(b,n){return STK[b]?b+'*'+n:b}
 function strip(k){return k&&STK[zb(k)]?zb(k):k}
@@ -2083,29 +2083,34 @@ IC[49]=p=>{p(5,2,6,12,'#bbb');p(3,4,10,8,'#bbb');p(6,3,4,10,'#fff');p(4,5,8,6,'#
 IC[50]=PX(['................','...rr....rr.....','..rrrr..rrrr....','..rrrrrrrrrr....','..rrrrrrrrrr....','...rrrrrrrr.....','....rrrrrr......','.....rrrr.......','......rr........'],{r:'#e23030'});
 const MSS={id:'ss',nm:'Sharpness (sword)',ic:23,lv:[1,2,3,4,5],rn:1,ds:'Sharpness on swords.'},MSA={id:'sa',nm:'Sharpness (axe)',ic:24,lv:[1,2,3,4,5],rn:1,ds:'Sharpness on axes.'},KBM={id:'kb',nm:'Knockback (sword)',ic:2,lv:[1,2],rn:1,ds:'Knockback on swords.'};
 const MODS={
- sword:[KBM,{id:'prot',nm:'Protection',ic:20,lv:[3,4],rn:1,ds:'Armour Protection level.'},MSS,MSA],
+ sword:[KBM,{id:'prot',nm:'Protection',ic:20,lv:[0,1,2,3,4],rn:1,ds:'Armour Protection level. Normal: II.'},MSS,MSA],
  axe:[MSS,MSA,KBM,{id:'arr',nm:'+5 arrows',ic:29,ds:'Five more arrows.'}],
- mace:[{id:'prl',nm:'+4 pearls',ic:8,ds:'Four more ender pearls.'},{id:'car',nm:'+8 golden carrots',ic:10,ds:'Eight more golden carrots.'},{id:'ff',nm:'Feather Falling',ic:13,lv:[1,2,3,4],rn:1,ban:0,ds:'Feather Falling level. Banned: none.'},{id:'lun',nm:'Lunge',ic:0,lv:[1,2,3],rn:1,ds:'Lunge level of the spear.'}],
- neth:[MSS,{id:'tot',nm:'Totems',ic:9,lv:[1,2,3],ban:0,ds:'Number of totems. Banned: none.'},{id:'stk',nm:'Steak',ic:17,lv:[1,5,10,15,20],ds:'Amount of steak.'}],
+ mace:[{id:'prl',nm:'Ender pearls',ic:8,sl:[0,16,8],ds:'Number of ender pearls. Normal: 8.'},{id:'car',nm:'Golden carrots',ic:10,sl:[0,24,16],ds:'Number of golden carrots. Normal: 16.'},{id:'ff',nm:'Feather Falling',ic:13,lv:[0,1,2,3,4],rn:1,ds:'Feather Falling level. Normal: IV.'},{id:'lun',nm:'Lunge',ic:0,lv:[0,1,2,3],rn:1,ds:'Lunge level of the spear. Normal: III.'}],
+ neth:[MSS,{id:'tot',nm:'Totems',ic:9,lv:[0,1,2,3],ds:'Number of totems. Normal: 2.'},{id:'stk',nm:'Steak',ic:17,lv:[0,1,5,10,15,20],ds:'Amount of steak. Normal: 16.'}],
  bow:[{id:'pow',nm:'Power',ic:27,lv:[1,2,3,4,5],rn:1,ds:'Power on the bow.'},{id:'pun',nm:'Punch',ic:29,lv:[1,2],rn:1,ds:'Punch on the bow.'},{id:'fl',nm:'Flame',ic:47,ds:'Flame arrows.'}],
- cart:[{id:'bpw',nm:'Blast power',ic:48,lv:[1,2,3],lb:['3','5','6'],ds:'TNT blast power (normal 4).'},{id:'fuse',nm:'TNT fuse',ic:49,lv:[1,2,3],lb:['3 s','2 s','1 s'],ds:'TNT fuse (normal 4 s).'},{id:'bp',nm:'Blast Protection',ic:12,lv:[1,2,3,4],rn:1,ban:0,ds:'Blast Protection on leggings (normal IV). Banned: none.'},{id:'burn',nm:'Burn time',ic:47,lv:[1,2,3],lb:['3 s','8 s','12 s'],ds:'Burning from Flame arrows (normal 5 s).'},{id:'lfi',nm:'Lingering fire',ic:41,lv:[1,2],lb:['10 s','18 s'],ds:'How long fire blocks last (normal 7 s).'},{id:'chp',nm:'Minecart health',ic:50,lv:[1,2,3],lb:['3','12','20'],ds:'Minecart health (normal 6).'}]},
- DRQ={sword:1};
-const kbB=k=>((k=='sword'||k=='dsword')&&MOD.kb)?.5*MOD.kb:0,BURN=()=>MOD.burn?({1:60,2:160,3:240})[MOD.burn]:100,FUSE=()=>MOD.fuse?({1:60,2:40,3:20})[MOD.fuse]:80,CPW=()=>MOD.bpw?({1:3,2:5,3:6})[MOD.bpw]:4,CHP=()=>MOD.chp?({1:3,2:12,3:20})[MOD.chp]:6;
+ cart:[{id:'tot',nm:'Totems',ic:9,lv:[0,1,2,3,4],ds:'Number of totems. Normal: 3.'},{id:'reg',nm:'Regears',ic:46,lv:[0,1,2,3],ds:'Number of red shulker box regears. Normal: 2.'},{id:'bpw',nm:'Blast power',ic:48,lv:[.75,1,1.25,1.5,1.75,2],fmt:l=>l+'x',ds:'TNT blast power multiplier. Normal: 1x.'},{id:'bow',nm:'Bow',ic:27,lv:[0,1],ds:'Bows in the kit. Normal: 1.'},{id:'xbw',nm:'Crossbow',ic:28,lv:[0,1],ds:'Crossbows in the kit. Normal: 1.'},{id:'fas',nm:'Flint and steel',ic:41,lv:[0,1],ds:'Flint and steel in the kit. Normal: 1.'},{id:'gap',nm:'Golden apples',ic:25,sl:[0,20,16],ds:'Number of golden apples. Normal: 16.'},{id:'prl',nm:'Ender pearls',ic:8,sl:[0,20,16],ds:'Number of ender pearls. Normal: 16.'}]};
+const kbB=k=>((k=='sword'||k=='dsword')&&MOD.kb)?.5*MOD.kb:0,BURN=()=>MOD.burn?({1:60,2:160,3:240})[MOD.burn]:100,FUSE=()=>MOD.fuse?({1:60,2:40,3:20})[MOD.fuse]:80,CPW=()=>4*(MOD.bpw!==undefined?MOD.bpw:1),CHP=()=>MOD.chp?({1:3,2:12,3:20})[MOD.chp]:6;
 var DR={on:0,done:0,kit:'',r:0,act:[],rdy:0,sel:null,tt:0,lt:-1,h:'',final:null,iv:0,pub(){return{r:this.r,a:this.act,rdy:this.rdy?1:0,k:this.kit}}};
 function mpPres(){return {v:1,gv:GV,sq:++MPQ,dr:DR.pub(),x:+P.p[0].toFixed(2),y:+P.p[1].toFixed(2),z:+P.p[2].toFixed(2),vx:+P.v[0].toFixed(3),vy:+P.v[1].toFixed(3),vz:+P.v[2].toFixed(3),yw:+yaw.toFixed(3),pt:+pit.toFixed(3),k:hk()||'',gl:P.gl?1:0,ea:eatHand!=null?1:0,ch:chT>0?chT:0,ok:offK()||'',ar:(AP.h?1:0)|(chest=='plate'?2:0)|(AP.l?4:0)|(AP.b?8:0),sh:shdHand&&tk>=shdCD?(shdHand=='main'?1:2):0,sc:total('steak'),og:P.og?1:0,hp:+PHP.toFixed(1),an:mpS.n.atk,dn:mpS.n.dead,hn:mpS.n.hit,h:mpS.hit,wn:mpS.n.wc,w:mpS.wc,pn:mpS.n.pop,tn:ptot(),ab:+TO.p.a.toFixed(1),ln:mpS.n.pl,l:mpS.pl,xe:mpS.xe,tr:trStr(),tt:TK.map(k=>TRM.p[k]?TRM.p[k].join('.'):'').join(',')}}
-function drLab(m,l){return m.lb?m.lb[l-1]:m.rn?RN[l]:l}
+function drLab(m,l){return m.fmt?m.fmt(l):m.lb?m.lb[l-1]:(m.rn&&l)?RN[l]:l}
 function drOpp(){const o=mpOpp&&mpOpp.presence&&mpOpp.presence.dr;return o&&o.k==DR.kit&&o.r!==undefined?o:null}
 // the draft is replayed from both players' action lists, so it needs no reliable messages: the random numbers decide who starts, turns alternate
-function drCalc(){const o=drOpp();if(!o||!DR.kit)return null;const op=mpRole==1?2:1,R1=mpRole==1?DR.r:o.r,R2=mpRole==1?o.r:DR.r,first=((R1+R2)&1)?2:1,all={},pq=DRQ[DR.kit]||2,ml=MODS[DR.kit];
+function okLv(m,l){return m.lv?m.lv.includes(l):m.sl?Number.isInteger(l)&&l>=m.sl[0]&&l<=m.sl[1]:true}
+function drCalc(){const o=drOpp();if(!o||!DR.kit)return null;const op=mpRole==1?2:1,R1=mpRole==1?DR.r:o.r,R2=mpRole==1?o.r:DR.r,first=((R1+R2)&1)?2:1,all={},ml=MODS[DR.kit];
  for(const a of o.a||[])all[a.t]=[op,a];for(const a of DR.act)all[a.t]=[mpRole,a];
- const st={ban:{},pick:{},picks:{1:0,2:0},bans:{1:0,2:0},t:0,done:0,pass:0};
- while(all[st.t]){const[who,a]=all[st.t],role=((first-1+st.t)%2)+1;if(who!==role)break;const m=ml.find(x=>x.id==a.m);
-  if(a.k=='b'&&m&&!st.ban[m.id]&&!st.pick[m.id]&&st.bans[role]<2){st.ban[m.id]=1;st.bans[role]++;st.pass=0}
-  else if(a.k=='p'&&m&&!st.ban[m.id]&&!st.pick[m.id]&&st.picks[role]<pq&&(!m.lv||m.lv.includes(a.l))){st.pick[m.id]=m.lv?a.l:1;st.picks[role]++;st.pass=0}
+ const st={ban:{},pick:{},picks:{1:0,2:0},bans:{1:0,2:0},t:0,done:0,pass:0},left=r=>st.picks[r]<1||st.bans[r]<1;
+ // 1 ban + 1 choose each; a player with nothing left is skipped; a chosen modifier cannot be banned, a banned one cannot be chosen
+ for(let g=0;g<40;g++){
+  if(!left(1)&&!left(2)){st.done=1;break}
+  const role=((first-1+st.t)%2)+1;
+  if(!left(role)){st.t++;continue}
+  const e=all[st.t];if(!e||e[0]!==role)break;const a=e[1],m=ml.find(x=>x.id==a.m);
+  if(a.k=='b'&&m&&!st.ban[m.id]&&!(m.id in st.pick)&&st.bans[role]<1){st.ban[m.id]=1;st.bans[role]++;st.pass=0}
+  else if(a.k=='p'&&m&&!st.ban[m.id]&&!(m.id in st.pick)&&st.picks[role]<1&&okLv(m,a.l)){st.pick[m.id]=m.lv||m.sl?a.l:1;st.picks[role]++;st.pass=0}
   else st.pass++;
   st.t++;if(st.pass>=2||st.t>=14){st.done=1;break}}
  st.role=((first-1+st.t)%2)+1;return st}
-function drMods(c){const o={};for(const m of MODS[DR.kit]){if(c.pick[m.id])o[m.id]=m.lv?c.pick[m.id]:1;else if(c.ban[m.id]&&m.ban!==undefined)o[m.id]=m.ban}return o}
+function drMods(c){const o={};for(const m of MODS[DR.kit])if(m.id in c.pick)o[m.id]=c.pick[m.id];return o}
 function drAct(k,m,l){const c=drCalc();if(!c||c.done||c.role!=mpRole)return;DR.act.push({t:c.t,k,m,l});DR.sel=null;DR.tt=performance.now();DR.lt=c.t+1;drTick(1)}
 function draftStart(){if(!online||!MODS[gm])return;DR.on=1;DR.done=0;DR.kit=gm;DR.r=Math.floor(Math.random()*1e6);DR.act=[];DR.rdy=0;DR.sel=null;DR.lt=-1;DR.h='';DR.final=null;DR.tt=performance.now();MOD={};rd.st='draft';
  try{document.exitPointerLock()}catch(_){}if(locked){locked=0;for(const c in K)K[c]=0;useHeld=0}ov.style.display='none';
@@ -2119,23 +2124,51 @@ function drTick(f){if(!DR.on)return;if(!online||!MR){return}const c=drCalc(),now
  const my=c&&!c.done&&c.role==mpRole,h=[c?c.t:'-',c&&c.done,DR.sel,DR.rdy,my,!!c].join();if(f||h!==DR.h){DR.h=h;drUI(c)}
  const t=$('drt');if(t)t.textContent=Math.max(0,30-Math.floor((now-DR.tt)/1000))+' s'}
 function drUI(c){const f=$('drf');if(!DR.on||DR.rdy){f.style.display='none';return}
- const W=innerWidth,H=innerHeight,kit=MODS[DR.kit],n=kit.length,R=Math.min(250,Math.min(W,H)*.34),my=c&&!c.done&&c.role==mpRole,pq=DRQ[DR.kit]||2;let hx='';
- kit.forEach((m,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,x=Math.round(W/2+R*Math.cos(a)),y=Math.round(H/2+R*Math.sin(a)),pk=c&&c.pick[m.id],bn=c&&c.ban[m.id];
-  hx+='<div class="hx'+(pk?' pick':bn?' ban':'')+(DR.sel===m.id?' sel':'')+'" data-m="'+m.id+'" style="left:'+x+'px;top:'+y+'px"><div><img src="'+aim(m.ic)+'" alt=""><small>'+m.nm+'</small><small>'+(pk?'<b style="color:#ffd24a">'+(m.lv?drLab(m,pk):'ON')+'</b>':bn?'<b style="color:#ff7070">BANNED</b>':'')+'</small></div></div>'});
+ const W=innerWidth,H=innerHeight,kit=MODS[DR.kit],n=kit.length,R=Math.min(250,Math.min(W,H)*.34),my=c&&!c.done&&c.role==mpRole;let hx='';
+ kit.forEach((m,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,x=Math.round(W/2+R*Math.cos(a)),y=Math.round(H/2+R*Math.sin(a)),pk=c&&(m.id in c.pick),bn=c&&c.ban[m.id];
+  hx+='<div class="hx'+(pk?' pick':bn?' ban':'')+(DR.sel===m.id?' sel':'')+'" data-m="'+m.id+'" style="left:'+x+'px;top:'+y+'px"><div><img src="'+aim(m.ic)+'" alt=""><small>'+m.nm+'</small><small>'+(pk?'<b style="color:#ffd24a">'+(m.lv||m.sl?drLab(m,c.pick[m.id]):'ON')+'</b>':bn?'<b style="color:#ff7070">BANNED · normal</b>':'')+'</small></div></div>'});
  $('drh').innerHTML=hx;let ct;
  if(!c)ct='<h2>Modifiers</h2><p>Waiting for your opponent…</p>';
- else if(c.done){const L=Object.keys(DR.final||{}).map(k=>{const m=kit.find(x=>x.id==k),v=DR.final[k];return m?m.nm+(v===0?': none':m.lv?' '+drLab(m,v):''):''}).filter(Boolean);ct='<h2>Modifiers locked</h2><p>'+(L.length?L.join(' · '):'No modifiers')+'</p><p><button id="drr" class="kb">Ready</button></p>'}
- else{ct='<h2>'+(my?'Your turn':'Opponent’s turn')+'</h2><p>'+(my?'Click a hexagon to ban or choose it.':'Waiting…')+'<br><span id="drt"></span></p><p style="font-size:12px">Picks left '+Math.max(0,pq-c.picks[mpRole])+' · Bans left '+Math.max(0,2-c.bans[mpRole])+'</p>';
+ else if(c.done){const L=kit.map(m=>(m.id in c.pick)?m.nm+': '+(m.lv||m.sl?drLab(m,c.pick[m.id]):'on'):c.ban[m.id]?m.nm+': normal':'').filter(Boolean);ct='<h2>Modifiers locked</h2><p>'+(L.length?L.join(' · '):'No modifiers')+'</p><p><button id="drr" class="kb">Ready</button></p>'}
+ else{ct='<h2>'+(my?'Your turn':'Opponent’s turn')+'</h2><p>'+(my?'Click a hexagon to ban or choose it.':'Waiting…')+'<br><span id="drt"></span></p><p style="font-size:12px">Choices left '+(1-c.picks[mpRole])+' · Bans left '+(1-c.bans[mpRole])+'</p>';
   const sm=DR.sel&&kit.find(x=>x.id==DR.sel);
-  if(my&&sm&&!c.ban[sm.id]&&!c.pick[sm.id])ct+='<p><b>'+sm.nm+'</b><br><span style="color:#a9b8c8;font-size:12px">'+sm.ds+'</span></p><p>'+(c.picks[mpRole]<pq?(sm.lv?sm.lv.map(l=>'<button class="kb drl" data-l="'+l+'">'+drLab(sm,l)+'</button>').join(' '):'<button class="kb drl" data-l="1">Choose</button>'):'<i>No picks left</i>')+'</p><p>'+(c.bans[mpRole]<2?'<button class="kb" id="drb">Ban</button> ':'')+'<button class="kb" id="drx">Back</button></p>';
+  if(my&&sm&&!c.ban[sm.id]&&!(sm.id in c.pick)){const dv=DR.sv!==undefined?DR.sv:sm.sl?sm.sl[2]:0;ct+='<p><b>'+sm.nm+'</b><br><span style="color:#a9b8c8;font-size:12px">'+sm.ds+'</span></p><p>'+(c.picks[mpRole]<1?(sm.sl?'<input type="range" id="drv" min="'+sm.sl[0]+'" max="'+sm.sl[1]+'" step="1" value="'+dv+'" style="width:100%"><br><span id="drvl">'+dv+'</span> <button class="kb" id="drsl">Choose</button>':sm.lv?sm.lv.map(l=>'<button class="kb drl" data-l="'+l+'">'+drLab(sm,l)+'</button>').join(' '):'<button class="kb drl" data-l="1">Choose</button>'):'<i>No choice left</i>')+'</p><p>'+(c.bans[mpRole]<1?'<button class="kb" id="drb">Ban (normal)</button> ':'')+'<button class="kb" id="drx">Back</button></p>'}
   else if(my)ct+='<p><button class="kb" id="drp">Pass</button></p>'}
  $('drc').innerHTML=ct;f.style.display='block'}
 $('drf').onclick=e=>{const c=drCalc(),my=c&&!c.done&&c.role==mpRole,hx=e.target.closest('.hx'),b=e.target.closest('button');
- if(b){if(b.id=='drr'){DR.rdy=1;ov.onclick();drTick(1);return}if(!my)return;if(b.id=='drp')drAct('x');else if(b.id=='drb'&&DR.sel)drAct('b',DR.sel);else if(b.id=='drx'){DR.sel=null;drUI(c)}else if(b.classList.contains('drl')&&DR.sel)drAct('p',DR.sel,+b.dataset.l);return}
- if(hx&&my){const id=hx.dataset.m;if(!c.ban[id]&&!c.pick[id]){DR.sel=id;drUI(c)}}};
-// kit changes that need slots: more arrows, pearls and carrots, totems, steak
-function applyMods(){if(!online)return;if(MOD.arr)give('arrow',5);if(MOD.prl)give('pearl',4);if(MOD.car)give('gcarrot',8);if(MOD.tot!==undefined)setTotems(MOD.tot);
- if(MOD.stk)for(const r of stkRefs()){const v=lget(LV,r);if(v&&zb(v)=='steak'){lset(LV,r,mkS('steak',MOD.stk));break}}imgRev++}
-function setTotems(n){for(const r of stkRefs())if(lget(LV,r)=='totem')lset(LV,r,null);let left=n;if(left>0){OH='totem';left--}for(let j=0;j<27&&left>0;j++)if(!MI[j]){MI[j]='totem';left--}for(let j=26;j>=0&&left>0;j--)if(zb(MI[j])=='hpot'){MI[j]='totem';left--}}
+ if(b){if(b.id=='drr'){DR.rdy=1;ov.onclick();drTick(1);return}if(!my)return;if(b.id=='drp')drAct('x');else if(b.id=='drb'&&DR.sel)drAct('b',DR.sel);else if(b.id=='drx'){DR.sel=null;drUI(c)}else if(b.id=='drsl'&&DR.sel)drAct('p',DR.sel,+$('drv').value);else if(b.classList.contains('drl')&&DR.sel)drAct('p',DR.sel,+b.dataset.l);return}
+ if(hx&&my){const id=hx.dataset.m;if(!c.ban[id]&&!(id in c.pick)){DR.sel=id;DR.sv=undefined;drUI(c)}}};
+$('drf').addEventListener('input',e=>{if(e.target.id=='drv'){DR.sv=+e.target.value;$('drvl').textContent=e.target.value}});
+// modifiers change the kit: amounts (0 removes the item), totems, shulker boxes; a banned modifier simply stays at the normal amount
+function applyMods(){zGlintSync();if(!online)return;
+ if(MOD.arr)give('arrow',5);
+ if(MOD.tot!==undefined)setTotems(MOD.tot);
+ if(MOD.reg!==undefined)setShulk(MOD.reg);
+ for(const[q,b]of[['bow','bow'],['xbw','crossbow'],['fas','flint']])if(MOD[q]===0)clearItem(b);
+ for(const[q,b]of[['gap','gapple'],['prl','pearl'],['car','gcarrot'],['stk','steak']])if(MOD[q]!==undefined)setAmt(b,MOD[q]);
+ imgRev++}
+function setTotems(n){for(const r of stkRefs())if(lget(LV,r)=='totem')lset(LV,r,null);let left=n;if(left>0){OH='totem';left--}for(let j=0;j<27&&left>0;j++)if(!MI[j]){MI[j]='totem';left--}for(let j=26;j>=0&&left>0;j--)if(zb(MI[j])=='hpot'||(gm=='cart'&&zb(MI[j])=='cart')){MI[j]='totem';left--}}
+function setShulk(n){const sp=[];for(const r of stkRefs())if(zb(lget(LV,r))=='shulker'){sp.push(r);lset(LV,r,null)}
+ for(let i=1;i<=n;i++){let r=sp.shift();if(r===undefined){const j=MI.lastIndexOf('cart');if(j>=0)r='m'+j;else{const f=slotFree();if(f)f('shulker#'+i);continue}}lset(LV,r,'shulker#'+i)}imgRev++}
+function setAmt(b,n){const mx=STK[b];let done=0,rest=n;for(const r of stkRefs()){const v=lget(LV,r);if(v&&zb(v)==b){if(done||n<=0)lset(LV,r,null);else{const t=Math.min(mx,n);lset(LV,r,mkS(b,t));rest=n-t;done=1}}}
+ while(rest>0){let f=slotFree();if(!f){const j=MI.lastIndexOf('cart');if(j>=0){MI[j]=null;f=slotFree()}}if(!f)break;const t=Math.min(mx,rest);f(mkS(b,t));rest-=t}imgRev++}
+// enchantments follow the draft: the tooltip lists the real levels, and an item glints only while it has an enchantment
+const RMN=['','I','II','III','IV','V'];
+function LUN(){return MOD.lun!==undefined?MOD.lun:3}
+function sharpLv(k){const n=(k=='sword'&&gm!='sword'&&gm!='axe'&&gm!='neth')||(k=='axe'&&gm!='axe')||(k=='daxe'&&gm=='neth')?5:0,m=k=='sword'||k=='dsword'?MOD.ss:k=='axe'||k=='daxe'?MOD.sa:0;return Math.max(n,m|0)}
+function kbLv(k){return k=='sword'||k=='dsword'?(MOD.kb|0):0}
+function zGlintSync(){const s=(i,on)=>on?GLID.add(i):GLID.delete(i);s(0,LUN()>0);s(23,sharpLv('dsword')>0||kbLv('dsword')>0);s(24,sharpLv('daxe')>0);hk0=null;imgRev++}
+function enList(key){const k=zb(key),A=TA[k],o=[],R=n=>RMN[n]||n;if(!k)return o;
+ if(k=='bow'){if(gm=='bow'){o.push('Infinity');if(MOD.pow)o.push('Power '+R(MOD.pow));if(MOD.pun)o.push('Punch '+R(MOD.pun));if(MOD.fl)o.push('Flame')}else if(gm=='cart')o.push('Flame','Power V');else if(gm=='practice')o.push('Flame')}
+ else if(k=='crossbow'){if(gm=='cart'||gm=='practice')o.push('Quick Charge III')}
+ else if(k=='pick')o.push('Efficiency V','Unbreaking III','Mending','Fortune III');
+ else if(k=='spear'){if(LUN()>0)o.push('Lunge '+R(LUN()))}
+ else if(k=='mace')o.push('Density V','Wind Burst III');
+ else if(k=='mace2')o.push('Breach IV');
+ else if(k=='sword'||k=='dsword'||k=='axe'||k=='daxe'){const q=sharpLv(k),b=kbLv(k);if(q)o.push('Sharpness '+R(q));if(b)o.push('Knockback '+R(b))}
+ else if(k=='elytra')o.push('Mending','Unbreaking III');
+ else if(A){const ff=A[2]=='b'&&gm!='axe'&&gm!='sword'&&gm!='bow'?(gm=='mace'||gm=='cart'?(MOD.ff!==undefined?MOD.ff:4):4):0;if(ff)o.push('Feather Falling '+R(ff));o.push('Mending');
+  if(gm=='cart'&&A[2]=='l'){const q=MOD.bp!==undefined?MOD.bp:4;if(q)o.push('Blast Protection '+R(q))}else{const q=gm=='sword'?(MOD.prot!==undefined?MOD.prot:2):4;if(q)o.push('Protection '+R(q))}o.push('Unbreaking III')}
+ return o}
 var TRR=1;trimApply();
 </script></body></html>
