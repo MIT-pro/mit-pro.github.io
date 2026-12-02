@@ -88,12 +88,12 @@ details{margin:8px 0;color:var(--mut)}summary{cursor:pointer;color:var(--fg)}
 <div id="ov"><div>
 <img id="logo" alt="Minecraft" src="https://brandlogos.net/wp-content/uploads/2026/08/minecraft-launcher-logo.png" referrerpolicy="no-referrer" style="display:block;max-width:260px;max-height:96px;margin:0 auto 8px"><h1>Spear &amp; Mace Dojo</h1>
 <div id="mm"><div class="mrow" id="modes"><button data-m="practice">Free practice</button><button data-m="sword">Sword duel</button><button data-m="mace">Mace duel</button><button data-m="axe">Axe duel</button><button data-m="neth">Diamond pot duel</button></div>
-<div class="mrow" id="diffs"><button data-d="0">Easy</button><button data-d="1">Normal</button><button data-d="2">Hard</button><button data-d="3">Expert</button><button data-d="4" id="d4">Master</button><button data-d="5" id="d5">Grandmaster</button></div>
+<div class="mrow" id="diffs"><button data-d="0">Easy</button><button data-d="3">Normal</button><button data-d="4">Hard</button><button data-d="5">Expert</button></div>
 <p id="mdesc"></p><p><button id="go">Start</button></p>
 <details id="onl" open><summary>Online duel (LAN or internet)</summary>
-<p>Same ruleset and room code, then <b>Connect</b>.</p>
-<div class="mrow"><button data-om="sword" class="on">Sword</button><button data-om="mace">Mace</button><button data-om="axe">Axe</button><button data-om="neth">Diamond pot</button><button data-om="bow">Bow (Infinity)</button><button data-om="cart">Cart PvP</button><input id="qc" placeholder="room code" maxlength="16" style="font:inherit;padding:6px 8px;border-radius:6px;border:1px solid #3b4654;background:#10151c;color:#eef2f6;width:130px"><button id="qn">Random code</button><button id="qj">Connect</button><button id="ol">Leave</button></div>
-<p id="os"></p>
+<p>Pick a ruleset, then create a private room (share its code), create a public room, or join one.</p>
+<div class="mrow"><button data-om="sword" class="on">Sword</button><button data-om="mace">Mace</button><button data-om="axe">Axe</button><button data-om="neth">Diamond pot</button><button data-om="bow">Bow (Infinity)</button><button data-om="cart">Cart PvP</button><input id="qc" placeholder="room code" maxlength="16" style="font:inherit;padding:6px 8px;border-radius:6px;border:1px solid #3b4654;background:#10151c;color:#eef2f6;width:130px"><button id="qpr">Create private room</button><button id="qpu">Create public room</button><button id="qj">Join by code</button><button id="qjl">Join</button><button id="ol">Leave</button></div>
+<p id="os"></p><div id="lbw" style="display:none"><p><b>Public rooms</b></p><div id="lbl"></div></div>
 <details id="alt"><summary>Other ways to connect (blocked network, no internet)</summary>
 <p>Swap codes by hand:</p>
 <div class="mrow"><button id="oh">Host a duel</button><button id="oj">Join a duel</button></div>
@@ -317,7 +317,7 @@ function launchV(h){for(let v=.2;;v+=.005){let y=0,u=v,m=0;for(let i=0;i<200;i++
 const V7=1.2,V21=launchV(21);
 // state
 const K={},Q=[],pend={a:0,u:0},log=[],WC=[],CD=[23,33];
-let shdHand=null,shdT=0,shdCD=0,tk=0,lastA=0,wcCD=0,rocket=0,food=20,sat=5,chT=-1,swing=0,tot=0,lastD=0,npcMove=1,wb=1,latch=0,lastW=0,jp=0,sel=0,locked=0,fb=0,yaw=0,pit=0,useHeld=0,nameT=0,chest='elytra',shieldOn=0,lbk=-9,chHand=null,showHB=0,view3=0,v3p=0,online=0,om='sword',MR=null,mpRole=1,mpOpp=null,mpSeen=null,mpMsg='',mpS={hit:null,wc:null,pl:null,xe:[],xi:0,n:{hit:0,wc:0,atk:0,dead:0,pop:0,pl:0}},mpL={hit:0,wc:0,atk:0,dead:0,pop:0,pl:0,xe:0},fight=0,gm='practice',gd=1,PHP=20,BHP=20,hurtFlash=0,HB0=null,OH0=null,rd={st:'fight',t:0,msg:'',ps:0,bs:0};
+let shdHand=null,shdT=0,shdCD=0,tk=0,lastA=0,wcCD=0,rocket=0,food=20,sat=5,chT=-1,swing=0,tot=0,lastD=0,npcMove=1,wb=1,latch=0,lastW=0,jp=0,sel=0,locked=0,fb=0,yaw=0,pit=0,useHeld=0,nameT=0,chest='elytra',shieldOn=0,lbk=-9,chHand=null,showHB=0,view3=0,v3p=0,online=0,om='sword',MR=null,mpRole=1,mpOpp=null,mpSeen=null,mpMsg='',mpS={hit:null,wc:null,pl:null,xe:[],xi:0,n:{hit:0,wc:0,atk:0,dead:0,pop:0,pl:0}},mpL={hit:0,wc:0,atk:0,dead:0,pop:0,pl:0,xe:0},fight=0,gm='practice',gd=3,PHP=20,BHP=20,hurtFlash=0,HB0=null,OH0=null,rd={st:'fight',t:0,msg:'',ps:0,bs:0};
 const P={p:[0,0,10],v:[0,0,0],og:0,gl:0,fall:0,spr:0,hit:[0,0,0],pp:[0,0,10]};
 const N={p:[0,0,0],v:[0,0,0],og:0,hit:[0,0,0],inv:0,fl:0,dis:0,th:0,stop:0,run:0,fall:0,t:0,h:0,spd:1,jump:0,pp:[0,0,0],rot:0};
 const KD={slot:['Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','Digit7','Digit8','Digit9'],atk:'Mouse0',use:'Mouse2',fwd:'KeyW',back:'KeyS',left:'KeyA',right:'KeyD',jump:'Space',spr:'ShiftLeft',inv:'KeyE',swap:'KeyF',hitbox:'KeyH',view:'KeyP',drop:'KeyQ'};
@@ -327,7 +327,7 @@ try{const q=JSON.parse(localStorage.getItem('sdk'));if(q){perf=q.perf?1:0;if(q.r
 cam.fov=fov;cam.updateProjectionMatrix();
 {const OKK=['spear','mace','mace2','flint','rail','cart','wind','firework','chest','sword','axe','pearl','totem','gcarrot','spot','stpot','hpot','steak','helm','plate','elytra','legs','boots','xp','xq','dsword','daxe','gapple','shield','bow','crossbow','arrow','frpot','pick','shulker'],fx=k=>k=='carrot'?'gcarrot':(k&&OKK.includes(String(k).split(/[#*]/)[0]))?k:null;HB=HB.map(fx);OH=fx(OH)}
 const DL={spear:23,mace:33.3,mace2:33.3,wind:5,sword:12.5,axe:20,dsword:12.5,daxe:20},D=k=>DL[k]||5,res=x=>x=='chest'?(chest=='elytra'?'plate':'elytra'):x?String(x).split(/[#*]/)[0]:null,itemKey=i=>res(HB[i]),offK=()=>res(OH),hk=()=>itemKey(sel),iid=i=>{const k=itemKey(i);return k?zIc(k,i===sel):-1};
-const GV='cart-2026.12.02a';var MPQ=0,mpBad='',ARW=[],HS={},XPV=0,ARID=0,BRN=0,PBU=0,CRT=[],RLS=new Map(),FRS=new Map(),CTID=0;let CBL=0,bwHand=null,bwK=null,bwT=0,ticker=40,lastK=itemKey(0),delay=D(itemKey(0));
+const GV='cart-2026.12.02b';var MPQ=0,mpBad='',ARW=[],HS={},XPV=0,ARID=0,BRN=0,PBU=0,CRT=[],RLS=new Map(),FRS=new Map(),CTID=0;let CBL=0,bwHand=null,bwK=null,bwT=0,ticker=40,lastK=itemKey(0),delay=D(itemKey(0));
 let eatHand=null,eatT=0;const BF={f:20,s:20,eat:0,hs:0,far:0};
 function bLunge(){if(gm!='mace'||online||BT.lc===tk)return 1;if(BF.eat>0)return 0;if(BF.f<7)return 0;BT.lc=tk;const c=Math.min(BF.s,3);BF.s-=c;BF.f-=3-c;return 1}
 const fallMul=()=>gm=='mace'||gm=='cart'?1-Math.min(20,16+3*(MOD.ff!==undefined?MOD.ff:4))/25:gm=='sword'?1-Math.min(20,4*(MOD.prot!==undefined?MOD.prot:2))/25:gm=='axe'||gm=='bow'?.36:.52; // Feather Falling IV (+ Protection IV in the mace duel, capped at 80%)
@@ -425,25 +425,25 @@ function lg(m){log.unshift(m);log.length=Math.min(log.length,7)}
 function doSwing(h){if(h!='off')psw=1;HP.sw[h=='off'?1:0]=performance.now()}
 const DM={sword:8,axe:10,dsword:7,daxe:12},NMS={sword:'Sword',axe:'Axe',dsword:'Sword',daxe:'Axe',wind:'Wind charge',firework:'Firework',plate:'Chestplate',elytra:'Elytra'};
 function DIA(){return gm=='axe'||gm=='sword'||gm=='neth'||gm=='bow'}
-function shb(k){return(((k=='sword'&&gm!='sword'&&gm!='axe'&&gm!='neth')||(k=='axe'&&gm!='axe'))?3:0)+((k=='sword'||k=='dsword')&&MOD.ss?.5*MOD.ss+.5:0)+((k=='axe'||k=='daxe')&&MOD.sa?.5*MOD.sa+.5:0)}
+function shb(k){const q=sharpLv(k);return q?.5*q+.5:0}
 function atk(L,eye){PF.x+=.1;
     doSwing();
     if(online)mpS.n.atk++;
 
-    const k=hk(),s=meter(),p=s*100|0,sw=k!==lastK,tg=sw?' (swap)':'',air=(!P.og||P.keep>0)&&!P.gl,crit=air&&P.fall>0&&s>=1&&!P.spr,sc=SCN=.2+s*s*.8;
+    const k=hk(),tr=!!SWR&&SWR.tk===tk-1&&k!==sKS,stK=tr?SWR.from:lastK,s=tr?Math.min(1,(SWR.t+1.5)/D(stK)):meter(),p=s*100|0,sw=k!==stK,tg=tr?' (triple swap)':sw?' (swap)':'',rch=sKS=='spear'?4.5:3,air=(!P.og||P.keep>0)&&!P.gl,crit=air&&P.fall>0&&s>=1&&!P.spr,sc=SCN=.2+s*s*.8;
     snd(k=='spear'?'spearattack':s>=.9?'swingstrong':'swingweak');
 
     ticker=0;if(cartHit(L,eye,k,sc)||(k=='pick'&&pickBreak(L,eye))||fireHit(L,eye))return;
  if(k=='spear'){
-  const t=rayBox(eye,L,N.p,.125);if(t>=2&&t<=4.5)hit(5*sc,.5,.3,L,'Jab '+p+'%'+tg);
-  if(s>=1){if(lastK=='wind'&&tk<wcCD)return lg('Wind charge cooldown, '+(wcCD-tk)+' ticks left: lunge fails');
+  const t=rayBox(eye,L,N.p,.125);if(t>=2&&t<=rch)hit(baseDmg(stK)*sc,.5,.3,L,'Jab '+p+'%'+tg);
+  if(s>=1){if(stK=='wind'&&tk<wcCD)return lg('Wind charge cooldown, '+(wcCD-tk)+' ticks left: lunge fails');
    const hl=Math.hypot(L[0],L[2]);
    if(LUN()>0&&!P.gl&&food>=7&&hl>.05){const dx=L[0]/hl,dz=L[2]/hl,dot=P.v[0]*dx+P.v[2]*dz;const lv=LUN()*.458,lc=LUN();if(dot<lv){P.v[0]+=dx*(lv-dot);P.v[2]+=dz*(lv-dot)}snd('lunge');const c=Math.min(sat,lc);sat-=c;food-=lc-c;if(sw)lg('LUNGE SWAP with the '+lastK+' bar')}}
   return}
- const ex=lastK=='spear',t=rayBox(eye,L,N.p,ex?.125:.1);if(t<0||t>(ex?4.5:3)){if(t>0)lg('Out of reach: '+t.toFixed(1)+' blocks, server judged reach '+(ex?4.5:3)+' ('+lastK+')');return}const rs=t>3?' (reach swap '+t.toFixed(1)+')':'';
- if(k=='mace'||k=='mace2'){const sm=air&&P.fall>1.5,fd=P.fall,bonus=sm?4*Math.min(fd,3)+2*Math.min(Math.max(fd-3,0),5)+Math.max(fd-8,0)+(k=='mace'?2.5*fd:0):0,dmg=((sw?baseDmg(lastK):6)*sc+bonus)*(crit?1.5:1);BRN=k=='mace2'?.6:0;
+ const ex=sKS=='spear',t=rayBox(eye,L,N.p,ex?.125:.1);if(t<0||t>rch){if(t>0)lg('Out of reach: '+t.toFixed(1)+' blocks, server judged reach '+rch+' ('+sKS+')');return}const rs=t>3?' (reach swap '+t.toFixed(1)+')':'';
+ if(k=='mace'||k=='mace2'){const sm=air&&P.fall>1.5,fd=P.fall,bonus=sm?4*Math.min(fd,3)+2*Math.min(Math.max(fd-3,0),5)+Math.max(fd-8,0)+(k=='mace'?2.5*fd:0):0,dmg=(baseDmg(stK)*sc+bonus)*(crit?1.5:1);BRN=k=='mace2'?.6:0;
   const ok=hit(dmg,sm?.7:.4,sm?.5:.3,L,(sm?'Smash '+fd.toFixed(1)+'b':'Mace '+p+'%'+(air?' (no smash, fell '+fd.toFixed(1)+'b)':''))+tg+rs+(crit?' crit':''));BRN=0;if(ok&&crit)critFx();if(ok&&sm)smashFx([N.p[0],N.p[1],N.p[2]],fd);if(ok&&sm){P.fall=0;P.keep=0;if(wb&&k=='mace'){snd('windburst',N.p);P.v[1]=fight?V7:V21;P.og=0;P.impY=P.p[1]}else P.v[1]=.01}return}
- if(hit((k=='daxe'&&(gm=='sword'||gm=='axe')?9:(DM[k]||1))*sc*(crit?1.5:1)+shb(k)*s,.4+kbB(k),.3,L,(NMS[k]||'Hand')+' '+p+'%'+tg+rs+(crit?' crit':''),k=='axe'||k=='daxe')&&crit)critFx()}
+ if(hit(baseDmg(stK)*sc*(crit?1.5:1)+shb(k)*s,.4+kbB(k),.3,L,(NMS[k]||'Hand')+' '+p+'%'+tg+rs+(crit?' crit':''),k=='axe'||k=='daxe')&&crit)critFx()}
 const DF=[
  {n:'Easy',react:10,aim:.1,turn:.1,noise:.14,space:1.7,strafe:0,sT:[20,40],ready:.5,crit:0,retreat:0,wtap:0,lead:0,launch:.02,dodge:0,counter:0,spd:.8,dtap:0,dtd:0},
  {n:'Normal',react:6,aim:.16,turn:.2,noise:.07,space:2.3,strafe:1,sT:[18,36],ready:.8,crit:.4,retreat:0,wtap:0,lead:0,launch:.06,dodge:0,counter:0,spd:.9,dtap:0,dtd:0},
@@ -884,7 +884,7 @@ function enk(key){const k=zb(key),L=enList(k);if(k=='spear')L.push('Jab 5 · rea
 function awayYaw(){const q=Math.hypot(N.p[0]-P.p[0],N.p[2]-P.p[2])||1,c=v=>Math.max(-ARR*.68,Math.min(ARR*.68,v));return Math.atan2(-(c(N.p[0]+(N.p[0]-P.p[0])/q*12)-N.p[0]),-(c(N.p[2]+(N.p[2]-P.p[2])/q*12)-N.p[2]))}
 function botAI(){if(rd.st=='cage'){if(gm=='neth'&&!online)nethCage();return}
  if(rd.st!='fight')return;
- const D=DF[gd],A=gm=='axe'?AXA[gd>=3?4:gd>=2?3:gd]:gm=='neth'?AXA[Math.min(3,gd)]:D,mace=gm=='mace',eb=[N.p[0],N.p[1]+1.62,N.p[2]];BT.lt=Math.max(0,BT.lt-1);BT.wt=Math.max(0,BT.wt-1);
+ const D=gm=='mace'?DF[gd]:{...DF[gd],master:0,gm:0,air:0},A=gm=='axe'?AXA[gd>=3?4:gd>=2?3:gd]:gm=='neth'?AXA[Math.min(3,gd)]:D,mace=gm=='mace',eb=[N.p[0],N.p[1]+1.62,N.p[2]];BT.lt=Math.max(0,BT.lt-1);BT.wt=Math.max(0,BT.wt-1);
  BT.hist.push([P.p[0],P.p[1],P.p[2],P.p[0]-P.pp[0],P.p[1]-P.pp[1],P.p[2]-P.pp[2]]);if(BT.hist.length>14)BT.hist.shift();
  const h=BT.hist[Math.max(0,BT.hist.length-1-A.react)],ld=(A!==D?A.ld:D.lead*8)+(gd>0?A.react*.8:0),dx=h[0]+h[3]*ld-eb[0],dy=h[1]+.9+h[4]*ld*.4-eb[1],dz=h[2]+h[5]*ld-eb[2],hd=Math.hypot(dx,dz)||.001,
   wy=BT.away?awayYaw():AM.aim?Math.atan2(-(AM.aim[0]-eb[0]),-(AM.aim[2]-eb[2])):Math.atan2(-dx,-dz),wp=BT.away?.2:AM.aim?Math.atan2(AM.aim[1]-eb[1],Math.hypot(AM.aim[0]-eb[0],AM.aim[2]-eb[2])||.001):Math.atan2(dy,hd),dw=Math.atan2(Math.sin(wy-BT.yaw),Math.cos(wy-BT.yaw));
@@ -1032,14 +1032,14 @@ function mqtt(url,sub,onmsg,st){let ws,buf=new Uint8Array(0),ka=null;const te=ne
    else if(t==3){const tl=(body[0]<<8)|body[1];onmsg(td.decode(body.slice(2,2+tl)),td.decode(body.slice(2+tl)))}}};
  ws.onerror=()=>st(o,'error');ws.onclose=()=>{o.ok=0;clearInterval(ka);st(o,'closed')};
  return o}
-function qStop(){if(QR){clearInterval(QR.hi);clearTimeout(QR.to);clearTimeout(QR.fb);QR.conns.forEach(c=>c.close());QR=null}}
+function qStop(){if(QR){lbGone(QR);clearInterval(QR.hi);clearTimeout(QR.to);clearTimeout(QR.fb);QR.conns.forEach(c=>c.close());QR=null}}
 function qSend(o){if(!QR)return;o.mid=Math.random().toString(36).slice(2);o.f=QR.me;const m=JSON.stringify(o),t='ldojo1/'+QR.om+'/'+QR.room;QR.conns.forEach(c=>c.ok&&c.pub(t,m))}
-function qHi(){if(QR&&!QR.peer&&QR.up)qSend({t:'hi'})}
-async function qJoin(){
+function qHi(){if(QR&&!QR.peer&&QR.up){qSend({t:'hi'});lbAnn(QR)}}
+async function qJoin(pub){
  const room=($('qc').value||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,16);
  if(room.length<4){mpStatus('Room code: at least 4 letters or numbers.');return}
  try{localStorage.setItem('sdq',room)}catch(_){}
- mpLeave(1);const q=QR={room,om,me:Math.random().toString(36).slice(2,10),seen:new Set(),peer:null,role:0,conns:[],up:0,fail:0,hi:0,to:0,fb:0,rx:null};
+ mpLeave(1);const q=QR={room,om,me:Math.random().toString(36).slice(2,10),seen:new Set(),peer:null,role:0,conns:[],up:0,fail:0,hi:0,to:0,fb:0,rx:null,pub:!!pub,gone:0};
  cnxShow('','Connecting to a player…','');mpStatus('Connecting to the matchmaking relays…');
  BROKERS.forEach(u=>q.conns.push(mqtt(u,['ldojo1/+/'+room],(topic,txt)=>qMsg(q,topic,txt),(c,st)=>{if(QR!==q)return;
   if(st=='open'){q.up++;if(q.up==1)mpStatus('Room “'+room+'” ('+om+'): waiting for your friend…');qHi()}
@@ -1051,8 +1051,8 @@ async function qMsg(q,topic,txt){if(QR!==q||MR&&!q.rx)return;let m;try{m=JSON.pa
  const tom=topic.split('/')[1];if(tom!=q.om){if(m.t=='hi'&&!q.peer)mpStatus('Your friend picked the '+tom+' ruleset. Switch to it and Connect again.');return}
  if(m.t=='bye'){if(q.peer&&m.f===q.peer)cnxLeft();return}
  if(m.t=='g'){if(q.rx&&m.to===q.me)q.rx(m);return}
- if(m.t=='hi'){if(!q.peer&&q.me<m.f){q.peer=m.f;q.role=1;qOffer(q)}return}
- if(m.t=='of'){if(m.to!==q.me||(q.peer&&q.peer!==m.f)||q.role==1)return;q.peer=m.f;q.role=2;qAnswer(q,m);return}
+ if(m.t=='hi'){if(!q.peer&&q.me<m.f){q.peer=m.f;q.role=1;lbGone(q);qOffer(q)}return}
+ if(m.t=='of'){if(m.to!==q.me||(q.peer&&q.peer!==m.f)||q.role==1)return;q.peer=m.f;q.role=2;lbGone(q);qAnswer(q,m);return}
  if(m.t=='an'){if(m.to!==q.me||!RT||q.role!=1)return;try{const o=await unpack(m.s);await RT.setRemoteDescription(o.d)}catch(e){mpStatus('Could not finish the handshake: '+(e&&e.message||e));cnxFail()}}}
 function qWatch(q){clearTimeout(q.fb);q.fb=setTimeout(()=>{if(QR===q&&!MR)qRelay(q)},9000)}
 async function qOffer(q){try{mpStatus('Found your friend. Connecting directly…');RT=new RTCPeerConnection(iceCfg(false));watch(RT);wire(RT.createDataChannel('duel',{ordered:false,maxRetransmits:0}),1);await RT.setLocalDescription(await RT.createOffer());await gather(RT);if(QR!==q)return;qSend({t:'of',to:q.peer,s:await pack({d:RT.localDescription.toJSON()})});qWatch(q)}catch(e){mpStatus('Could not start the direct connection ('+(e&&e.message||e)+'), using the relay…');qRelay(q)}}
@@ -1119,7 +1119,7 @@ function useItem(k,hand,L,eye){const zr=hand=='off'?OH:HB[sel];if(zr&&zr!='chest
  if(k=='firework'){if(!P.gl)return 0;snd('rocket');rocket=40+(Math.random()*6|0);doSwing(hand);return 1}
  if(k=='plate'||k=='elytra'){chest=chest=='elytra'?'plate':'elytra';armSnd(chest=='plate'?'plate':'elytra');if(chest=='plate'){P.gl=0;rocket=0}swT=tk;nameT=performance.now()+2200;imgRev++;doSwing(hand);return 1}
  return 0}
-function tick(){tk++;if(rd.st=='draft')return;P.pp=P.p.slice();N.pp=N.p.slice();P.inv=Math.max(0,(P.inv||0)-1);P.keep=Math.max(0,(P.keep||0)-1);if(rd.st=='over'&&--rd.t<=0)resetRound();
+function tick(){tk++;sKS=hk();if(rd.st=='draft')return;P.pp=P.p.slice();N.pp=N.p.slice();P.inv=Math.max(0,(P.inv||0)-1);P.keep=Math.max(0,(P.keep||0)-1);if(rd.st=='over'&&--rd.t<=0)resetRound();
  if(rd.st=='cage'){if(rd.t%20==0&&rd.t>0&&rd.t<=60)snd('cdn');if(--rd.t<=0){rd.st='fight';cageFree();rd.go=24;snd('go')}}else if(rd.go>0)rd.go--;
  const sy=Math.sin(yaw),cy=Math.cos(yaw),cp=Math.cos(pit),L=[-sy*cp,Math.sin(pit),-cy*cp],
   fwd=(pr('fwd')?1:0)-(pr('back')?1:0),str=(pr('right')?1:0)-(pr('left')?1:0);if(!pr('fwd'))latch=0;
@@ -1128,7 +1128,7 @@ function tick(){tk++;if(rd.st=='draft')return;P.pp=P.p.slice();N.pp=N.p.slice();
   else if(ev.t=='h'){const x=HB[sel];HB[sel]=OH;OH=x;swT=tk;nameT=performance.now()+2200;imgRev++}else if(ev.t=='d'){dropSel(L,eye,ev.all)}
   else{un=1;if(!shOpenTry(L,eye)&&!useItem(hk(),'main',L,eye))useItem(offK(),'off',L,eye)}}
  if(useHeld&&!un&&locked&&!invOpen)zRep(L,eye);if(eatHand&&shdHand)shdHand=null;bowTick(L,eye);
- if(hk()!==lastK&&tk-swT>=gr){ticker=0;lastK=hk()}delay=D(lastK);ticker++;
+ if(hk()!==lastK&&tk-swT>=gr){SWR={from:lastK,tk:tk,t:ticker};ticker=0;lastK=hk()}delay=D(lastK);ticker++;
  if(!useHeld){chHand=null;shdHand=null}{const hs0=shdHand=='main'?hk():shdHand=='off'?offK():null;if(hs0!='shield')shdHand=null}shdT=shdHand?shdT+1:0;const hx=chHand=='main'?hk():chHand=='off'?offK():null;if(hx!='spear')chHand=null;chT=hx=='spear'?chT+1:-1;
  if(!useHeld)eatHand=null;{const ex=eatHand=='main'?hk():eatHand=='off'?offK():null;if((ex!='gcarrot'&&ex!='steak'&&ex!='gapple')||(food>=20&&ex!='gapple'))eatHand=null;if(eatHand){eatT++;if(eatT%5==2)snd('eat');if(eatT>=32){eatT=0;{const st=ex=='steak',ga=ex=='gapple';food=Math.min(20,food+(ga?4:st?8:6));sat=Math.min(food,sat+(ga?9.6:st?12.8:14.4));if(st)eatSteak();if(ga)eatApple();if(ex=='gcarrot'&&gm=='mace')take('gcarrot',1,eatHand)}snd('burp');lg('Ate '+(ex=='steak'?'a steak':ex=='gapple'?'a golden apple':'a golden carrot')+': hunger '+(+food.toFixed(1))+', saturation '+sat.toFixed(1))}}else eatT=0}
  if(col(P.p,.3,1.8))unstick(P,[0,-1,0]);const og=P.og;
@@ -1247,7 +1247,7 @@ for(let i=0;i<4;i++){const sx=x0-31*s-(4-i)*20*s,key='hclb'[i],on=key=='h'?AP.h:
  if(fight){const hs=Math.max(2,s-1),bx0=(w-80*hs)/2,hc=(a,b,col,c)=>HEART.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch=='#'&&x<c){g2.fillStyle=col;g2.fillRect(a+x*hs*.9,b+y*hs*.9,hs*.9+.5,hs*.9+.5)}}));
   for(let i=0;i<10;i++){const a=bx0+i*8*hs;}
   for(let i=0;i<10;i++){const a=bx0+i*8*hs,ab=TO.b.a;}
-  const ty=22,tt=(online?'Opponent':'Bot ('+DF[gd].n+')')+'      You '+rd.ps+' - '+rd.bs+' Bot'+(gm=='axe'||gm=='sword'||gm=='bow'?'':'      Totems you '+ptot());g2.textAlign='center';g2.font='13px MCF,Trebuchet MS,sans-serif';g2.fillStyle='#000';g2.fillText(tt,w/2+1,ty+1);g2.fillStyle='#fff';g2.fillText(tt,w/2,ty);
+  const ty=22,tt=(online?'Opponent':'Bot ('+['Easy','Normal','Normal','Normal','Hard','Expert'][gd]+')')+'      You '+rd.ps+' - '+rd.bs+' Bot'+(gm=='axe'||gm=='sword'||gm=='bow'?'':'      Totems you '+ptot());g2.textAlign='center';g2.font='13px MCF,Trebuchet MS,sans-serif';g2.fillStyle='#000';g2.fillText(tt,w/2+1,ty+1);g2.fillStyle='#fff';g2.fillText(tt,w/2,ty);
   if(online&&!mpOpp){g2.font='bold 22px MCF,Trebuchet MS,sans-serif';g2.fillStyle='#fff';g2.fillText(mpBad?'Different game version: you '+GV+', opponent '+mpBad:'Waiting for your opponent…',w/2,h*.3)}
   if(rd.st=='draft'&&DR.on&&DR.rdy){g2.font='bold 22px MCF,Trebuchet MS,sans-serif';g2.fillStyle='#fff';g2.fillText('Waiting for your opponent…',w/2,h*.3)}
   if(rd.st=='cage'||rd.go>0){const tx=rd.st=='cage'?'Starting in: '+Math.ceil(rd.t/20):'GO!';g2.font='bold '+(rd.st=='cage'?44:64)+'px MCF,Trebuchet MS,sans-serif';g2.fillStyle='#000';g2.fillText(tx,w/2+3,h*.26+3);g2.fillStyle=rd.st=='cage'?'#fff':'#55ff55';g2.fillText(tx,w/2,h*.26)}
@@ -1472,9 +1472,9 @@ const MD={practice:'Dummy with infinite health. Any item.',
  axe:'Diamond sword, diamond axe, shield, bow, crossbow, 6 arrows · diamond armour (Protection IV) · 20 HP',
  mace:'Mace (Density V), Breach IV mace, sword, axe, spear, wind charges, pearl, golden carrots · netherite armour (Protection IV, Feather Falling IV) · 3 totems · 20 HP',
  neth:'Diamond sword · diamond armour (Protection IV) · Instant Health II, Speed, Strength II splash potions · steak, XP bottles · 2 totems · 20 HP'};
-function renderMenu(){if(gm!='mace'&&gd>=4)gd=3;$('d4').style.display=$('d5').style.display=gm=='mace'?'':'none';document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m==gm));document.querySelectorAll('#diffs button').forEach(b=>b.classList.toggle('on',+b.dataset.d==gd));
+function renderMenu(){document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m==gm));document.querySelectorAll('#diffs button').forEach(b=>b.classList.toggle('on',+b.dataset.d==gd));
  $('diffs').style.display=gm=='practice'?'none':'flex';$('mdesc').textContent=MD[gm]}
-function saveM(){try{localStorage.setItem('sdm',JSON.stringify({gm,gd}))}catch(_){}}
+function saveM(){try{localStorage.setItem('sdm',JSON.stringify({gm,gd,v:2}))}catch(_){}}
 function setupMode(){if(!online)MOD={};const f=gm!='practice';cageFree();arenaBuild(gm=='practice'?0:gm=='mace'||gm=='cart'?44:gm=='bow'?32:22);zScale();zArmSet();
  if(fight&&HB0){HB=HB0.slice();OH=OH0;chest='elytra';HM={HB:null,OH:null};if(MI0)for(let i=0;i<27;i++)MI[i]=MI0[i];fight=0}
  if(f){HB0=HB.slice();OH0=OH;MI0=MI.slice()}
@@ -1484,8 +1484,8 @@ function setupMode(){if(!online)MOD={};const f=gm!='practice';cageFree();arenaBu
  if(fight)resetRound(1);else{cageFree();rd.st='fight';rd.go=0;zReset();zClrXp();XPV=0;zClrCart();CBL=0;bwHand=null;bwT=0;zClrArw();spawn();PHP=20;BHP=20;food=20;sat=5;eatHand=null;eatT=0;P.p=[0,0,10];P.v=[0,0,0];P.pp=P.p.slice();P.fall=0;P.gl=0;P.inv=0;yaw=0;pit=0;WC.forEach(w=>S.remove(w.m));WC.length=0;clrPrl()}
  renderMenu();saveM()}
 $('mm').onclick=e=>{e.stopPropagation();const b=e.target.closest&&e.target.closest('button');if(!b)return;
- if(b.dataset.om){om=b.dataset.om;document.querySelectorAll('[data-om]').forEach(x=>x.classList.toggle('on',x.dataset.om==om))}else if(b.id=='qj')qJoin();else if(b.id=='qn'){$('qc').value=Math.random().toString(36).slice(2,7);mpStatus('Room code: '+$('qc').value+'. Same ruleset, then both Connect.')}else if(b.id=='lj')mpLan();else if(b.id=='oh')mpHost();else if(b.id=='oj')mpJoinUI();else if(b.id=='ogo')mpGo();else if(b.id=='ocp')mpCopy();else if(b.id=='ol'){mpBye();mpLeave()}else if(b.dataset.m){if(online){mpBye();mpLeave()}gm=b.dataset.m;setupMode()}else if(b.dataset.d!==undefined){gd=+b.dataset.d;if(fight)resetRound(1);renderMenu();saveM()}else if(b.id=='go')ov.onclick()};
-try{const q=JSON.parse(localStorage.getItem('sdm'));if(q){gm=q.gm=='bow'||q.gm=='cart'?'practice':(q.gm||'practice');gd=q.gd===undefined?1:q.gd}}catch(_){}
+ if(b.dataset.om){om=b.dataset.om;document.querySelectorAll('[data-om]').forEach(x=>x.classList.toggle('on',x.dataset.om==om))}else if(b.id=='qj')qJoin();else if(b.id=='qpr'||b.id=='qpu'){lbHide();$('qc').value=Math.random().toString(36).slice(2,7).padEnd(5,'x');qJoin(b.id=='qpu')}else if(b.id=='qjl'){const w=$('lbw');if(w.style.display=='none'){w.style.display='';lbStart()}else lbHide()}else if(b.dataset.jr){om=b.dataset.jm;document.querySelectorAll('[data-om]').forEach(x=>x.classList.toggle('on',x.dataset.om==om));$('qc').value=b.dataset.jr;lbHide();qJoin(0)}else if(b.id=='lj')mpLan();else if(b.id=='oh')mpHost();else if(b.id=='oj')mpJoinUI();else if(b.id=='ogo')mpGo();else if(b.id=='ocp')mpCopy();else if(b.id=='ol'){mpBye();mpLeave()}else if(b.dataset.m){if(online){mpBye();mpLeave()}gm=b.dataset.m;setupMode()}else if(b.dataset.d!==undefined){gd=+b.dataset.d;if(fight)resetRound(1);renderMenu();saveM()}else if(b.id=='go')ov.onclick()};
+try{const q=JSON.parse(localStorage.getItem('sdm'));if(q){gm=q.gm=='bow'||q.gm=='cart'?'practice':(q.gm||'practice');gd=q.gd===undefined?3:(q.v==2?q.gd:[0,3,4,5,4,5][q.gd]||3)}}catch(_){}
 try{$('qc').value=localStorage.getItem('sdq')||''}catch(_){}
 setupMode();
 let pfN=0,pfW=0,pfJ=0,last=performance.now(),acc=0,fpsAcc=0,fpsN=0,fpsSkip=1,autoPerf=0;
@@ -2088,7 +2088,7 @@ const MODS={
  mace:[{id:'prl',nm:'Ender pearls',ic:8,sl:[0,16,8],ds:'Number of ender pearls. Normal: 8.'},{id:'car',nm:'Golden carrots',ic:10,sl:[0,24,16],ds:'Number of golden carrots. Normal: 16.'},{id:'ff',nm:'Feather Falling',ic:13,lv:[0,1,2,3,4],rn:1,ds:'Feather Falling level. Normal: IV.'},{id:'lun',nm:'Lunge',ic:0,lv:[0,1,2,3],rn:1,ds:'Lunge level of the spear. Normal: III.'}],
  neth:[MSS,{id:'tot',nm:'Totems',ic:9,lv:[0,1,2,3],ds:'Number of totems. Normal: 2.'},{id:'stk',nm:'Steak',ic:17,lv:[0,1,5,10,15,20],ds:'Amount of steak. Normal: 16.'}],
  bow:[{id:'pow',nm:'Power',ic:27,lv:[1,2,3,4,5],rn:1,ds:'Power on the bow.'},{id:'pun',nm:'Punch',ic:29,lv:[1,2],rn:1,ds:'Punch on the bow.'},{id:'fl',nm:'Flame',ic:47,ds:'Flame arrows.'}],
- cart:[{id:'tot',nm:'Totems',ic:9,lv:[0,1,2,3,4],ds:'Number of totems. Normal: 3.'},{id:'reg',nm:'Regears',ic:46,lv:[0,1,2,3],ds:'Number of red shulker box regears. Normal: 2.'},{id:'bpw',nm:'Blast power',ic:48,lv:[.75,1,1.25,1.5,1.75,2],fmt:l=>l+'x',ds:'TNT blast power multiplier. Normal: 1x.'},{id:'bow',nm:'Bow',ic:27,lv:[0,1],ds:'Bows in the kit. Normal: 1.'},{id:'xbw',nm:'Crossbow',ic:28,lv:[0,1],ds:'Crossbows in the kit. Normal: 1.'},{id:'fas',nm:'Flint and steel',ic:41,lv:[0,1],ds:'Flint and steel in the kit. Normal: 1.'},{id:'gap',nm:'Golden apples',ic:25,sl:[0,20,16],ds:'Number of golden apples. Normal: 16.'},{id:'prl',nm:'Ender pearls',ic:8,sl:[0,20,16],ds:'Number of ender pearls. Normal: 16.'}]};
+ cart:[{id:'tot',nm:'Totems',ic:9,lv:[0,1,2,3,4],ds:'Number of totems. Normal: 3.'},{id:'reg',nm:'Regears',ic:46,lv:[0,1,2,3],ds:'Number of red shulker box regears. Normal: 2.'},{id:'bpw',nm:'Blast power',ic:48,lv:[.75,1,1.25,1.5,1.75,2],fmt:l=>l+'x',ds:'TNT blast power multiplier. Normal: 1x.'},{id:'bow',nm:'Bow',ic:27,lv:[0,1],ds:'Bows in the kit. Normal: 1. You cannot have 0 bows and 0 crossbows.'},{id:'xbw',nm:'Crossbow + flint and steel',ic:28,lv:[0,1],ds:'Crossbow and flint and steel together. Normal: 1. You cannot have 0 of these and 0 bows.'},{id:'gap',nm:'Golden apples',ic:25,sl:[0,20,16],ds:'Number of golden apples. Normal: 16.'},{id:'prl',nm:'Ender pearls',ic:8,sl:[0,20,16],ds:'Number of ender pearls. Normal: 16.'}]};
 const kbB=k=>((k=='sword'||k=='dsword')&&MOD.kb)?.5*MOD.kb:0,BURN=()=>MOD.burn?({1:60,2:160,3:240})[MOD.burn]:100,FUSE=()=>MOD.fuse?({1:60,2:40,3:20})[MOD.fuse]:80,CPW=()=>4*(MOD.bpw!==undefined?MOD.bpw:1),CHP=()=>MOD.chp?({1:3,2:12,3:20})[MOD.chp]:6;
 var DR={on:0,done:0,kit:'',r:0,act:[],rdy:0,sel:null,tt:0,lt:-1,h:'',final:null,iv:0,pub(){return{r:this.r,a:this.act,rdy:this.rdy?1:0,k:this.kit}}};
 function mpPres(){return {v:1,gv:GV,sq:++MPQ,dr:DR.pub(),x:+P.p[0].toFixed(2),y:+P.p[1].toFixed(2),z:+P.p[2].toFixed(2),vx:+P.v[0].toFixed(3),vy:+P.v[1].toFixed(3),vz:+P.v[2].toFixed(3),yw:+yaw.toFixed(3),pt:+pit.toFixed(3),k:hk()||'',gl:P.gl?1:0,ea:eatHand!=null?1:0,ch:chT>0?chT:0,ok:offK()||'',ar:(AP.h?1:0)|(chest=='plate'?2:0)|(AP.l?4:0)|(AP.b?8:0),sh:shdHand&&tk>=shdCD?(shdHand=='main'?1:2):0,sc:total('steak'),og:P.og?1:0,hp:+PHP.toFixed(1),an:mpS.n.atk,dn:mpS.n.dead,hn:mpS.n.hit,h:mpS.hit,wn:mpS.n.wc,w:mpS.wc,pn:mpS.n.pop,tn:ptot(),ab:+TO.p.a.toFixed(1),ln:mpS.n.pl,l:mpS.pl,xe:mpS.xe,tr:trStr(),tt:TK.map(k=>TRM.p[k]?TRM.p[k].join('.'):'').join(',')}}
@@ -2096,47 +2096,53 @@ function drLab(m,l){return m.fmt?m.fmt(l):m.lb?m.lb[l-1]:(m.rn&&l)?RN[l]:l}
 function drOpp(){const o=mpOpp&&mpOpp.presence&&mpOpp.presence.dr;return o&&o.k==DR.kit&&o.r!==undefined?o:null}
 // the draft is replayed from both players' action lists, so it needs no reliable messages: the random numbers decide who starts, turns alternate
 function okLv(m,l){return m.lv?m.lv.includes(l):m.sl?Number.isInteger(l)&&l>=m.sl[0]&&l<=m.sl[1]:true}
+function drNo0(m,c){return(m.id=='bow'&&c.pick.xbw===0)||(m.id=='xbw'&&c.pick.bow===0)}
 function drCalc(){const o=drOpp();if(!o||!DR.kit)return null;const op=mpRole==1?2:1,R1=mpRole==1?DR.r:o.r,R2=mpRole==1?o.r:DR.r,first=((R1+R2)&1)?2:1,all={},ml=MODS[DR.kit];
  for(const a of o.a||[])all[a.t]=[op,a];for(const a of DR.act)all[a.t]=[mpRole,a];
- const st={ban:{},pick:{},picks:{1:0,2:0},bans:{1:0,2:0},t:0,done:0,pass:0},left=r=>st.picks[r]<1||st.bans[r]<1;
- // 1 ban + 1 choose each; a player with nothing left is skipped; a chosen modifier cannot be banned, a banned one cannot be chosen
+ const st={ban:{},pick:{},picks:{1:0,2:0},bans:{1:0,2:0},t:0,done:0,pass:0,forced:0},oth=r=>r==1?2:1,canP=r=>st.picks[r]<1,canB=r=>st.bans[r]<1&&st.picks[oth(r)]<1,left=r=>canP(r)||canB(r);
+ // 1 ban + 1 choose each. Once the opponent has chosen you cannot ban any more and must choose; when both have chosen the draft is over
  for(let g=0;g<40;g++){
+  if(st.picks[1]>=1&&st.picks[2]>=1){st.done=1;break}
   if(!left(1)&&!left(2)){st.done=1;break}
   const role=((first-1+st.t)%2)+1;
   if(!left(role)){st.t++;continue}
-  const e=all[st.t];if(!e||e[0]!==role)break;const a=e[1],m=ml.find(x=>x.id==a.m);
-  if(a.k=='b'&&m&&!st.ban[m.id]&&!(m.id in st.pick)&&st.bans[role]<1){st.ban[m.id]=1;st.bans[role]++;st.pass=0}
-  else if(a.k=='p'&&m&&!st.ban[m.id]&&!(m.id in st.pick)&&st.picks[role]<1&&okLv(m,a.l)){st.pick[m.id]=m.lv||m.sl?a.l:1;st.picks[role]++;st.pass=0}
+  const e=all[st.t];if(!e||e[0]!==role)break;const a=e[1],m=ml.find(x=>x.id==a.m),free=m&&!st.ban[m.id]&&!(m.id in st.pick);
+  if(a.k=='b'&&free&&canB(role)){st.ban[m.id]=1;st.bans[role]++;st.pass=0}
+  else if(a.k=='p'&&free&&canP(role)&&okLv(m,a.l)&&!(a.l===0&&drNo0(m,st))){st.pick[m.id]=m.lv||m.sl?a.l:1;st.picks[role]++;st.pass=0}
+  else if(!canB(role))break;
   else st.pass++;
   st.t++;if(st.pass>=2||st.t>=14){st.done=1;break}}
- st.role=((first-1+st.t)%2)+1;return st}
+ st.role=((first-1+st.t)%2)+1;st.forced=!st.done&&canP(st.role)&&!canB(st.role)?1:0;return st}
 function drMods(c){const o={};for(const m of MODS[DR.kit])if(m.id in c.pick)o[m.id]=c.pick[m.id];return o}
 function drAct(k,m,l){const c=drCalc();if(!c||c.done||c.role!=mpRole)return;DR.act.push({t:c.t,k,m,l});DR.sel=null;DR.tt=performance.now();DR.lt=c.t+1;drTick(1)}
 function draftStart(){if(!online||!MODS[gm])return;DR.on=1;DR.done=0;DR.kit=gm;DR.r=Math.floor(Math.random()*1e6);DR.act=[];DR.rdy=0;DR.sel=null;DR.lt=-1;DR.h='';DR.final=null;DR.tt=performance.now();MOD={};rd.st='draft';
  try{document.exitPointerLock()}catch(_){}if(locked){locked=0;for(const c in K)K[c]=0;useHeld=0}ov.style.display='none';
  if(!DR.iv)DR.iv=setInterval(drTick,200);drTick(1)}
-function drGo(){DR.on=0;$('drf').style.display='none';MOD=DR.final||{};resetRound(0)}
+function drGo(){DR.on=0;$('drf').style.display='none';MOD=DR.final||{};resetRound(0);drLock()}
 function drTick(f){if(!DR.on)return;if(!online||!MR){return}const c=drCalc(),now=performance.now();
- if(c){if(c.t!==DR.lt){DR.lt=c.t;DR.tt=now}if(!c.done&&c.role==mpRole&&now-DR.tt>30000)drAct('x');
+ if(c){if(c.t!==DR.lt){DR.lt=c.t;DR.tt=now}if(!c.done&&c.role==mpRole&&!c.forced&&now-DR.tt>30000)drAct('x');
   if(c.done&&!DR.done){DR.done=1;DR.final=drMods(c)}}
  try{MR.presence(mpPres()).catch(()=>{})}catch(_){}
  const o=drOpp();if(DR.done&&DR.rdy&&o&&o.rdy){drGo();return}
- const my=c&&!c.done&&c.role==mpRole,h=[c?c.t:'-',c&&c.done,DR.sel,DR.rdy,my,!!c].join();if(f||h!==DR.h){DR.h=h;drUI(c)}
+ const my=c&&!c.done&&c.role==mpRole,h=[c?c.t:'-',c&&c.done,c&&c.forced,DR.sel,DR.rdy,my,!!c].join();if(f||h!==DR.h){DR.h=h;drUI(c)}
  const t=$('drt');if(t)t.textContent=Math.max(0,30-Math.floor((now-DR.tt)/1000))+' s'}
-function drUI(c){const f=$('drf');if(!DR.on||DR.rdy){f.style.display='none';return}
+function drUI(c){const f=$('drf');if(!DR.on){f.style.display='none';return}
+ const lv='<p><button id="drlv" class="kb">Leave</button></p>';
+ if(DR.rdy){$('drh').innerHTML='';$('drc').innerHTML='<h2>Waiting for your opponent…</h2><p>You are ready. The game starts when your opponent presses Ready.</p>'+lv;f.style.display='block';return}
  const W=innerWidth,H=innerHeight,kit=MODS[DR.kit],n=kit.length,R=Math.min(250,Math.min(W,H)*.34),my=c&&!c.done&&c.role==mpRole;let hx='';
  kit.forEach((m,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,x=Math.round(W/2+R*Math.cos(a)),y=Math.round(H/2+R*Math.sin(a)),pk=c&&(m.id in c.pick),bn=c&&c.ban[m.id];
   hx+='<div class="hx'+(pk?' pick':bn?' ban':'')+(DR.sel===m.id?' sel':'')+'" data-m="'+m.id+'" style="left:'+x+'px;top:'+y+'px"><div><img src="'+aim(m.ic)+'" alt=""><small>'+m.nm+'</small><small>'+(pk?'<b style="color:#ffd24a">'+(m.lv||m.sl?drLab(m,c.pick[m.id]):'ON')+'</b>':bn?'<b style="color:#ff7070">BANNED · normal</b>':'')+'</small></div></div>'});
  $('drh').innerHTML=hx;let ct;
  if(!c)ct='<h2>Modifiers</h2><p>Waiting for your opponent…</p>';
- else if(c.done){const L=kit.map(m=>(m.id in c.pick)?m.nm+': '+(m.lv||m.sl?drLab(m,c.pick[m.id]):'on'):c.ban[m.id]?m.nm+': normal':'').filter(Boolean);ct='<h2>Modifiers locked</h2><p>'+(L.length?L.join(' · '):'No modifiers')+'</p><p><button id="drr" class="kb">Ready</button></p>'}
- else{ct='<h2>'+(my?'Your turn':'Opponent’s turn')+'</h2><p>'+(my?'Click a hexagon to ban or choose it.':'Waiting…')+'<br><span id="drt"></span></p><p style="font-size:12px">Choices left '+(1-c.picks[mpRole])+' · Bans left '+(1-c.bans[mpRole])+'</p>';
+ else if(c.done){const L=kit.map(m=>(m.id in c.pick)?m.nm+': '+(m.lv||m.sl?drLab(m,c.pick[m.id]):'on'):c.ban[m.id]?m.nm+': normal':'').filter(Boolean);ct='<h2>Modifiers locked</h2><p>'+(L.length?L.join(' · '):'No modifiers')+'</p><p>Both players have chosen, no more bans.</p><p><button id="drr" class="kb">Ready</button></p>'}
+ else{const cb=c.bans[mpRole]<1&&c.picks[3-mpRole]<1;
+  ct='<h2>'+(my?'Your turn':'Opponent’s turn')+'</h2><p>'+(my?'Click a hexagon to ban or choose it.':'Waiting…')+'<br><span id="drt"></span></p><p style="font-size:12px">Choices left '+(1-c.picks[mpRole])+' · Bans left '+(cb?1:0)+'</p>'+(my&&c.forced?'<p style="color:#ffd24a">Your opponent already chose: you cannot ban any more, you must choose.</p>':'');
   const sm=DR.sel&&kit.find(x=>x.id==DR.sel);
-  if(my&&sm&&!c.ban[sm.id]&&!(sm.id in c.pick)){const dv=DR.sv!==undefined?DR.sv:sm.sl?sm.sl[2]:0;ct+='<p><b>'+sm.nm+'</b><br><span style="color:#a9b8c8;font-size:12px">'+sm.ds+'</span></p><p>'+(c.picks[mpRole]<1?(sm.sl?'<input type="range" id="drv" min="'+sm.sl[0]+'" max="'+sm.sl[1]+'" step="1" value="'+dv+'" style="width:100%"><br><span id="drvl">'+dv+'</span> <button class="kb" id="drsl">Choose</button>':sm.lv?sm.lv.map(l=>'<button class="kb drl" data-l="'+l+'">'+drLab(sm,l)+'</button>').join(' '):'<button class="kb drl" data-l="1">Choose</button>'):'<i>No choice left</i>')+'</p><p>'+(c.bans[mpRole]<1?'<button class="kb" id="drb">Ban (normal)</button> ':'')+'<button class="kb" id="drx">Back</button></p>'}
-  else if(my)ct+='<p><button class="kb" id="drp">Pass</button></p>'}
- $('drc').innerHTML=ct;f.style.display='block'}
+  if(my&&sm&&!c.ban[sm.id]&&!(sm.id in c.pick)){const dv=DR.sv!==undefined?DR.sv:sm.sl?sm.sl[2]:0;ct+='<p><b>'+sm.nm+'</b><br><span style="color:#a9b8c8;font-size:12px">'+sm.ds+'</span></p><p>'+(c.picks[mpRole]<1?(sm.sl?'<input type="range" id="drv" min="'+sm.sl[0]+'" max="'+sm.sl[1]+'" step="1" value="'+dv+'" style="width:100%"><br><span id="drvl">'+dv+'</span> <button class="kb" id="drsl">Choose</button>':sm.lv?sm.lv.filter(l=>!(l===0&&drNo0(sm,c))).map(l=>'<button class="kb drl" data-l="'+l+'">'+drLab(sm,l)+'</button>').join(' '):'<button class="kb drl" data-l="1">Choose</button>'):'<i>No choice left</i>')+'</p><p>'+(cb?'<button class="kb" id="drb">Ban (normal)</button> ':'')+'<button class="kb" id="drx">Back</button></p>'}
+  else if(my&&!c.forced)ct+='<p><button class="kb" id="drp">Pass</button></p>'}
+ $('drc').innerHTML=ct+lv;f.style.display='block'}
 $('drf').onclick=e=>{const c=drCalc(),my=c&&!c.done&&c.role==mpRole,hx=e.target.closest('.hx'),b=e.target.closest('button');
- if(b){if(b.id=='drr'){DR.rdy=1;ov.onclick();drTick(1);return}if(!my)return;if(b.id=='drp')drAct('x');else if(b.id=='drb'&&DR.sel)drAct('b',DR.sel);else if(b.id=='drx'){DR.sel=null;drUI(c)}else if(b.id=='drsl'&&DR.sel)drAct('p',DR.sel,+$('drv').value);else if(b.classList.contains('drl')&&DR.sel)drAct('p',DR.sel,+b.dataset.l);return}
+ if(b){if(b.id=='drlv'){mpBye();mpLeave();ov.style.display='flex';return}if(b.id=='drr'){DR.rdy=1;ac();drTick(1);return}if(!my)return;if(b.id=='drp')drAct('x');else if(b.id=='drb'&&DR.sel)drAct('b',DR.sel);else if(b.id=='drx'){DR.sel=null;drUI(c)}else if(b.id=='drsl'&&DR.sel)drAct('p',DR.sel,+$('drv').value);else if(b.classList.contains('drl')&&DR.sel)drAct('p',DR.sel,+b.dataset.l);return}
  if(hx&&my){const id=hx.dataset.m;if(!c.ban[id]&&!(id in c.pick)){DR.sel=id;DR.sv=undefined;drUI(c)}}};
 $('drf').addEventListener('input',e=>{if(e.target.id=='drv'){DR.sv=+e.target.value;$('drvl').textContent=e.target.value}});
 // modifiers change the kit: amounts (0 removes the item), totems, shulker boxes; a banned modifier simply stays at the normal amount
@@ -2144,7 +2150,7 @@ function applyMods(){zGlintSync();if(!online)return;
  if(MOD.arr)give('arrow',5);
  if(MOD.tot!==undefined)setTotems(MOD.tot);
  if(MOD.reg!==undefined)setShulk(MOD.reg);
- for(const[q,b]of[['bow','bow'],['xbw','crossbow'],['fas','flint']])if(MOD[q]===0)clearItem(b);
+ for(const[q,b]of[['bow','bow'],['xbw','crossbow'],['xbw','flint']])if(MOD[q]===0)clearItem(b);
  for(const[q,b]of[['gap','gapple'],['prl','pearl'],['car','gcarrot'],['stk','steak']])if(MOD[q]!==undefined)setAmt(b,MOD[q]);
  imgRev++}
 function setTotems(n){for(const r of stkRefs())if(lget(LV,r)=='totem')lset(LV,r,null);let left=n;if(left>0){OH='totem';left--}for(let j=0;j<27&&left>0;j++)if(!MI[j]){MI[j]='totem';left--}for(let j=26;j>=0&&left>0;j--)if(zb(MI[j])=='hpot'||(gm=='cart'&&zb(MI[j])=='cart')){MI[j]='totem';left--}}
@@ -2155,7 +2161,7 @@ function setAmt(b,n){const mx=STK[b];let done=0,rest=n;for(const r of stkRefs())
 // enchantments follow the draft: the tooltip lists the real levels, and an item glints only while it has an enchantment
 const RMN=['','I','II','III','IV','V'];
 function LUN(){return MOD.lun!==undefined?MOD.lun:3}
-function sharpLv(k){const n=(k=='sword'&&gm!='sword'&&gm!='axe'&&gm!='neth')||(k=='axe'&&gm!='axe')||(k=='daxe'&&gm=='neth')?5:0,m=k=='sword'||k=='dsword'?MOD.ss:k=='axe'||k=='daxe'?MOD.sa:0;return Math.max(n,m|0)}
+function sharpLv(k){const n=(k=='sword'&&gm!='sword'&&gm!='axe'&&gm!='neth')||(k=='axe'&&gm!='axe')||(k=='daxe'&&gm!='sword'&&gm!='axe')?5:0,m=k=='sword'||k=='dsword'?MOD.ss:k=='axe'||k=='daxe'?MOD.sa:0;return Math.max(n,m|0)}
 function kbLv(k){return k=='sword'||k=='dsword'?(MOD.kb|0):0}
 function zGlintSync(){const s=(i,on)=>on?GLID.add(i):GLID.delete(i);s(0,LUN()>0);s(23,sharpLv('dsword')>0||kbLv('dsword')>0);s(24,sharpLv('daxe')>0);hk0=null;imgRev++}
 function enList(key){const k=zb(key),A=TA[k],o=[],R=n=>RMN[n]||n;if(!k)return o;
@@ -2170,6 +2176,16 @@ function enList(key){const k=zb(key),A=TA[k],o=[],R=n=>RMN[n]||n;if(!k)return o;
  else if(A){const ff=A[2]=='b'&&gm!='axe'&&gm!='sword'&&gm!='bow'?(gm=='mace'||gm=='cart'?(MOD.ff!==undefined?MOD.ff:4):4):0;if(ff)o.push('Feather Falling '+R(ff));o.push('Mending');
   if(gm=='cart'&&A[2]=='l'){const q=MOD.bp!==undefined?MOD.bp:4;if(q)o.push('Blast Protection '+R(q))}else{const q=gm=='sword'?(MOD.prot!==undefined?MOD.prot:2):4;if(q)o.push('Protection '+R(q))}o.push('Unbreaking III')}
  return o}
+var sKS=null,SWR=null;
+const OMN={sword:'Sword duel',mace:'Mace duel',axe:'Axe duel',neth:'Diamond pot duel',bow:'Bow (Infinity) duel',cart:'Cart PvP'};
+var LB={c:[],rooms:{},iv:0,seen:new Set()};
+function lbAnn(q){if(!q||!q.pub||q.peer||q.gone||!q.up)return;const m=JSON.stringify({t:'room',code:q.room,om:q.om,mid:Math.random().toString(36).slice(2)});q.conns.forEach(c=>c.ok&&c.pub('ldojo1/lobby',m))}
+function lbGone(q){if(!q||!q.pub||q.gone)return;q.gone=1;const m=JSON.stringify({t:'gone',code:q.room,mid:Math.random().toString(36).slice(2)});q.conns.forEach(c=>c.ok&&c.pub('ldojo1/lobby',m))}
+function lbStart(){if(LB.c.length)return;LB.rooms={};BROKERS.forEach(u=>LB.c.push(mqtt(u,['ldojo1/lobby'],(t,x)=>{let m;try{m=JSON.parse(x)}catch(_){return}if(!m||!m.code||LB.seen.has(m.mid))return;LB.seen.add(m.mid);if(LB.seen.size>400)LB.seen=new Set([...LB.seen].slice(-100));if(m.t=='gone')delete LB.rooms[m.code];else if(m.t=='room'&&OMN[m.om])LB.rooms[m.code]={om:m.om,t:Date.now()};lbDraw()},()=>{})));LB.iv=setInterval(lbDraw,1000);lbDraw()}
+function lbStop(){clearInterval(LB.iv);LB.c.forEach(c=>c.close());LB.c=[]}
+function lbHide(){const w=$('lbw');if(w)w.style.display='none';lbStop()}
+function lbDraw(){const e=$('lbl');if(!e)return;const now=Date.now();for(const k in LB.rooms)if(now-LB.rooms[k].t>7000)delete LB.rooms[k];const L=Object.keys(LB.rooms);e.innerHTML=L.length?L.map(k=>'<div class="mrow"><span style="min-width:190px">'+OMN[LB.rooms[k].om]+' · room '+k+'</span><button data-jr="'+k+'" data-jm="'+LB.rooms[k].om+'">Join</button></div>').join(''):'<p>No public rooms right now. Create one, or try again in a moment.</p>'}
+function drLock(){try{cv.requestPointerLock()}catch(_){}setTimeout(()=>{if(!document.pointerLockElement&&!locked)ov.style.display='flex'},300)}
 function kitDef(k){const d=LDEF[k](),v=LO[k];return v&&Array.isArray(v.HB)&&v.HB.length==9?{HB:v.HB.slice(),OH:v.OH||null,MI:Array.from({length:27},(_,i)=>(v.MI&&v.MI[i])||null)}:d}
 var TRR=1;trimApply();
 </script></body></html>
