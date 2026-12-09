@@ -2335,18 +2335,18 @@ function repSample(R,fi){const seen=new Set(),q=v=>Math.round(v*100),add=(o,kind
  for(const c of CRT){const t=add(c,'crt',3,P3(c.p),{ry:c.m.rotation.y});if(c.fuse>=0&&t.x.lit===undefined){t.x.lit=fi;t.x.fz=c.fuse}}
  for(const[k,r]of RLS){const[x,y,z]=k.split(',').map(Number);add(r,'rail',3,[q(x),q(y),q(z)],{o:r.o})}
  for(const f of FRS.values())add(f,'fire',3,[q(f.x),q(f.y),q(f.z)],{q:f.q});
- for(const s of SHB.values())add(s,'shl',3,[q(s.x),q(s.y),q(s.z)]);
+ for(const s of SHB.values())add(s,'shl',3,[q(s.x),q(s.y),q(s.z)]);for(const g of(window.GRN||[]))add(g,'nde',3,P3(g.p),{k:g.k});for(const s of(window.SMK||[]))add(s,'smk',3,P3(s.p));
  for(const d of DRP)add(d,'drp',3,P3(d.p),{k:zb(d.k)});
  for(const[o,t]of R.lv)if(!seen.has(o)){t.e=fi;R.lv.delete(o)}}
 function repMk(t){const k=t.k,x=t.x||{};
  if(k=='rail'){const m=new T.Mesh(RLG,RLM);m.rotation.set(-Math.PI/2,0,x.o?Math.PI/2:0);return m}
  if(k=='crt'){const g=new T.Group(),b=mkCartBody(g);g.rotation.order='YXZ';g.rotation.y=x.ry||0;g.userData.b=b;return g}
  if(k=='fire'){const g=new T.Group();for(const r of[Math.PI/4,-Math.PI/4]){const m=new T.Mesh(FRG,FRM[x.q||0]);m.rotation.y=r;m.position.y=.7;g.add(m)}return g}
- if(k=='shl')return shMesh();if(k=='drp')return dropMesh(x.k);if(k=='wc')return new T.Mesh(WG,WM);if(k=='pl')return new T.Mesh(PRG,PRM);if(k=='pot')return new T.Mesh(POG,POM[x.k]||POM.spot);if(k=='xp')return new T.Mesh(POG,XPM);if(k=='arw')return mkArrow();return null}
+ if(k=='nde')return new T.Mesh(GRG,new T.MeshBasicMaterial({color:NADES[x.k]?NADES[x.k].c:0x888888}));if(k=='smk')return gunSmokeMesh(t);if(k=='shl')return shMesh();if(k=='drp')return dropMesh(x.k);if(k=='wc')return new T.Mesh(WG,WM);if(k=='pl')return new T.Mesh(PRG,PRM);if(k=='pot')return new T.Mesh(POG,POM[x.k]||POM.spot);if(k=='xp')return new T.Mesh(POG,XPM);if(k=='arw')return mkArrow();return null}
 function repPlace(t,ob,i,u){const k=t.k,x=t.x||{},st=t.st||3,n=Math.max(1,t.p.length/st),f=Math.max(0,i-t.s)+u,a=Math.min(n-1,Math.floor(f)),b=Math.min(n-1,a+1),w=Math.min(1,f-a),g=j=>(t.p[a*st+j]+(t.p[b*st+j]-t.p[a*st+j])*w)/100,X=g(0),Y=g(1),Z=g(2);
  if(k=='rail')ob.position.set(X+.5,Y+.03,Z+.5);
  else if(k=='fire'){ob.position.set(X+.5,Y,Z+.5);const m=FRM[(Math.floor(i/3)+(x.q||0))%2];ob.children.forEach(c=>c.material=m)}
- else if(k=='shl')ob.position.set(X+.5,Y,Z+.5);
+ else if(k=='smk'){ob.position.set(X,Y-1.4,Z);gunSmokeAge(ob,i-t.s+u)}else if(k=='shl')ob.position.set(X+.5,Y,Z+.5);
  else if(k=='crt'){ob.position.set(X,Y,Z);ob.userData.b.material=x.lit!==undefined&&i>=x.lit&&Math.floor((x.fz-(i-x.lit))/4)%2==0?CMW:TNM}
  else if(k=='drp'){ob.position.set(X,Y+(x.k=='shulker'?.18:.3),Z);ob.rotation.y=performance.now()*.0018}
  else if(k=='arw'){ob.position.set(X,Y,Z);ob.lookAt(X+g(3),Y+g(4),Z+g(5))}
@@ -2652,5 +2652,10 @@ function nadeClr(){GRN.forEach(g=>S.remove(g.m));GRN.length=0;SMK.forEach(s=>{S.
 // ===== replays of gun duels: gun-fire particles are recorded, name tags and hitboxes are hidden =====
 function gunP(c,col,n,sp,up){repFx('q',c.slice(),col.slice(),n,sp,up);potP(c,col,n,sp,up)}
 {const _tf=tagFrame;tagFrame=function(){_tf();if(REP.on&&REP.d&&REP.d.gm=='gun'){for(const t of[TG.n,TG.p])t.sA.visible=t.sB.visible=false}}}
-{const _fz=zFrame;zFrame=function(dt,t){if(REP.on&&REP.d&&REP.d.gm=='gun')showHB=0;_fz(dt,t)}}
+{const _fz=zFrame;zFrame=function(dt,t){if(REP.on&&REP.d&&REP.d.gm=='gun')showHB=0;if(REP.on&&REP.cm==3){PMD.visible=true;PMD.position.set(P.p[0],P.p[1],P.p[2]);PMD.rotation.y=yaw+Math.PI}_fz(dt,t)}}
+
+// smoke clouds and grenades in flight are saved in replays (built again from the saved positions)
+function gunSmokeMesh(t){let s=(t.s*9301+49297)%233280;const r=()=>(s=(s*9301+49297)%233280)/233280,gp=new T.Group(),mt=new T.MeshBasicMaterial({color:0xbfc4cb,transparent:true,opacity:.62,depthWrite:false});
+ for(let i=0;i<34;i++){const m=new T.Mesh(SMG,mt),rr2=1.1+r()*1.1,a=r()*6.283,u=r()*2-1,q=Math.sqrt(1-u*u),d=r()*2.4;m.scale.setScalar(rr2);m.position.set(Math.cos(a)*q*d,Math.abs(u)*d*.55+.4,Math.sin(a)*q*d);gp.add(m)}gp.userData.mt=mt;gp.scale.setScalar(.01);return gp}
+function gunSmokeAge(g,age){const sc=Math.min(1,age/14),f=age>310?Math.max(0,(360-age)/50):1;g.scale.setScalar(Math.max(.01,sc));g.userData.mt.opacity=.62*f}
 </script></body></html>
