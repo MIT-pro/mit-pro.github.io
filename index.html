@@ -2721,35 +2721,43 @@ Object.keys(NADES).forEach((k,i)=>{ID[k]=80+i;NAMES[k]=NADES[k].n;POOL.push(k);c
 var GRN=[],SMK=[],GFL={t:0,end:0};const GRG=new T.SphereGeometry(.11,8,6),SMG=new T.IcosahedronGeometry(1,1);
 SFX.flashbang=(o,t)=>{nz(o,t,.3,.8,6500,2500,2,'highpass');tn(o,t,1.4,.2,3800,3800,'sine')};SFX.smokepop=(o,t)=>nz(o,t,.7,.4,1800,400,.8);
 function nadeSpawn(k,p,v,own,gh){const m=new T.Mesh(GRG,new T.MeshBasicMaterial({color:NADES[k].c}));m.position.set(...p);S.add(m);GRN.push({k,p:p.slice(),v:v.slice(),l:0,m,own,gh:!!gh})}
-// ===== pulling the pin: press = pull the pin (left hand), hold = keep it, release = throw (left click far, right click lob) =====
-var NDS={st:0,t:0,k:null,b:'a',pw:1,rel:0,dr:0},NDPIN=11,NDTH=5,NDH=null;
+// ===== throwing a grenade, in four stages =====
+//  1 the grenade drops and the other hand comes down on top of it   2 the hand pulls the pin out and leaves
+//  3 the grenade is raised and turns inwards (hold the button to keep it)   4 release: wind back, throw, the grenade leaves the hand
+// left click throws far, right click lobs
+var NDS={st:0,t:0,k:null,b:'a',pw:1,rel:0,dr:0},NDS1=5,NDPIN=12,NDRZ=5,NDTH=6,NDH=null;
 const NADK={};Object.keys(NADES).forEach(k=>NADK[ID[k]]=k);
 SFX.pinpull=(o,t)=>{tn(o,t,.04,.45,2600,1800,'square');nz(o,t+.03,.05,.35,6000,3500,1.5,'highpass')};
-function nadeBegin(k,b){if(fight&&rd.st!='fight')return 1;if(NDS.st||tk<NDS.dr||invOpen)return 1;NDS.st=1;NDS.t=0;NDS.k=k;NDS.b=b;NDS.pw=b=='a'?1:.45;NDS.rel=0;snd('pinpull');return 1}
+function nadeBegin(k,b){if(fight&&rd.st!='fight')return 1;if(NDS.st||tk<NDS.dr||invOpen)return 1;NDS.st=1;NDS.t=0;NDS.k=k;NDS.b=b;NDS.pw=b=='a'?1:.45;NDS.rel=0;return 1}
 function nadeHold(){const s=NDS;if(!s.st)return;if(hk()!==s.k||(fight&&rd.st!='fight')||invOpen){s.st=0;return}
  const held=s.b=='a'?pr('atk'):!!useHeld;
- if(s.st==1){s.t++;if(!held)s.rel=1;if(s.t>=NDPIN){s.st=2;s.t=0;snd('swingweak')}}
- else if(s.st==2){s.t++;if(!held||s.rel){s.st=3;s.t=0}}
+ if(s.st==1){s.t++;if(s.t==NDS1+3)snd('pinpull');if(!held)s.rel=1;if(s.t>=NDPIN){s.st=2;s.t=0}}
+ else if(s.st==2){s.t++;if(s.t==1)snd('swingweak');if(s.t>=NDRZ&&(!held||s.rel)){s.st=3;s.t=0}}
  else if(s.st==3){s.t++;if(s.t>=NDTH){const k=s.k,pw=s.pw;s.st=0;nadeToss(k,pw)}}}
-function nadePose(){const hs=zhs()*2,f=Math.min(1,acc/50),S0=NDS;let x=0,y=0,z=0,rx=0,rz=0;
- if(S0.dr>tk){const dp=1-(S0.dr-tk-f)/9,e=1-gss(0,1,Math.max(0,Math.min(1,dp)));y+=e*.55*hs;rx+=e*30;x+=e*.08*hs}
- if(S0.st==1){const e=gss(0,.35,(S0.t+f)/NDPIN);x-=.10*hs*e;y-=.04*hs*e;z-=.05*hs*e;rx+=6*e;rz-=4*e}
- else if(S0.st==2){x-=.10*hs;y-=.04*hs+Math.sin(performance.now()/85)*.004*hs;z-=.05*hs;rx+=6;rz-=4}
- else if(S0.st==3){const p=Math.min(1,(S0.t+f)/NDTH),b=gss(0,.45,p),w=gss(.45,1,p);x+=(-.10*(1-b)+.05*b*(1-w)-.05*w)*hs;y+=(-.04*(1-b)-.17*b*(1-w)+.15*w)*hs;z+=(-.05*(1-b)+.10*b*(1-w)-.30*w)*hs;rx+=6*(1-b)-34*b*(1-w)+34*w;rz+=-4*(1-b)+5*b*(1-w)}
- return[x,y,z,rx,0,rz]}
+function nadePose(){const hs=zhs()*2,f=Math.min(1,acc/50),S0=NDS,L=(a,b,t)=>a+(b-a)*t;let P0=[0,0,0,0,0,0];
+ // key poses [x,y,z (screen heights, y down), rx,ry,rz (degrees)]
+ const LOW=[-.03,.15,-.02,-6,-4,0],UP=[-.13,-.14,-.04,10,-30,-6],BACK=[-.06,-.22,.07,-16,-22,-4],OUT=[0,.10,-.30,38,-10,4];
+ if(S0.st==1){const t=S0.t+f,e=gss(0,NDS1,t),tug=t>NDS1+3&&t<NDS1+5?Math.sin((t-NDS1-3)*1.6)*.012:0;P0=LOW.map(v=>v*e);P0[0]+=tug}
+ else if(S0.st==2){const e=gss(0,NDRZ,S0.t+f),k=S0.t+f>=NDRZ?Math.sin(performance.now()/85)*.004:0;P0=LOW.map((v,i)=>L(v,UP[i],e));P0[1]+=k}
+ else if(S0.st==3){const p=Math.min(1,(S0.t+f)/NDTH);P0=p<.4?UP.map((v,i)=>L(v,BACK[i],gss(0,.4,p))):BACK.map((v,i)=>L(v,OUT[i],gss(.4,1,p)))}
+ if(S0.dr>tk){const dp=1-(S0.dr-tk-f)/9,e=1-gss(0,1,Math.max(0,Math.min(1,dp)));P0[1]+=e*.55;P0[3]+=e*30;P0[0]+=e*.08}
+ return[P0[0]*hs,P0[1]*hs,P0[2]*hs,P0[3],P0[4],P0[5]]}
 function ndSBox(w,h,d,c){const g=new T.BoxGeometry(w,h,d),n=g.attributes.position.count,col=new Float32Array(n*3),sh=[.8,.8,1,.7,.9,.9];for(let f=0;f<6;f++)for(let v=0;v<4;v++){const i=f*4+v;col[i*3]=c[0]*sh[f];col[i*3+1]=c[1]*sh[f];col[i*3+2]=c[2]*sh[f]}g.setAttribute('color',new T.BufferAttribute(col,3));return new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true}))}
 {const _hn=handItem,NT={};handItem=function(i,id){_hn(i,id);NDH=null;const k=NADK[id];if(!k||i)return;const G=HP.g[0];while(G.children.length)G.remove(G.children[0]);
   const hs=Math.min(1400,Math.max(480,1.05*innerHeight)),sz=.75*hs;let tex=NT[id];
   if(!tex){const cv=document.createElement('canvas');cv.width=cv.height=16;const c=cv.getContext('2d');IC[id]((a,b,w,h,col)=>{if(a==11&&b==3)return;c.fillStyle=col;c.fillRect(a,b,w,h)});tex=NT[id]=new T.CanvasTexture(cv);tex.magFilter=tex.minFilter=T.NearestFilter}
   const m=itemX(tex,sz);m.scale.z=sz*2;G.add(m);
   const pin=new T.Group(),ring=new T.Mesh(new T.TorusGeometry(sz*.05,sz*.011,6,14),new T.MeshBasicMaterial({color:0xdcdce4})),sh=new T.Mesh(new T.BoxGeometry(sz*.09,sz*.014,sz*.014),new T.MeshBasicMaterial({color:0xb4b4bc}));ring.position.x=-sz*.06;sh.position.x=sz*.02;pin.add(ring,sh);
-  const hand=new T.Group(),fist=ndSBox(.15*sz,.15*sz,.15*sz,[.86,.63,.48]),arm=ndSBox(1.1*sz,.13*sz,.13*sz,[.78,.56,.42]);arm.position.x=-.62*sz;hand.add(arm,fist);hand.rotation.z=.46;hand.visible=false;
+  // the other hand: a fist on the end of an arm that comes in from the top of the screen
+  const hand=new T.Group(),fist=ndSBox(.2*sz,.17*sz,.2*sz,[.86,.63,.48]),arm=ndSBox(1.3*sz,.15*sz,.15*sz,[.78,.56,.42]);arm.position.x=-.75*sz;hand.add(arm,fist);hand.rotation.z=-1.28;hand.visible=false;
   G.add(pin,hand);NDH={pin,hand,sz}}}
-function ndAnim(){const h=NDH;if(!h||HP.id[0]<0||!NADK[HP.id[0]])return;const sz=h.sz,f=Math.min(1,acc/50),st=NDS.st,L=(a,b,t)=>a+(b-a)*t,
-  rest=[-.06*sz,.27*sz,.07*sz],gp=[-.01*sz,.25*sz,.17*sz],end=[-.60*sz,-.10*sz,.17*sz],far=[-1.5*sz,-.55*sz,.17*sz],st0=[-1.3*sz,-.7*sz,.22*sz];
+function ndAnim(){const h=NDH;if(!h||HP.id[0]<0||!NADK[HP.id[0]])return;const sz=h.sz,f=Math.min(1,acc/50),st=NDS.st,L=(a,b,t)=>a+(b-a)*t,M=(A,B,t)=>[0,1,2].map(i=>L(A[i],B[i],t)),
+  rest=[-.06*sz,.27*sz,.07*sz],start=[-.30*sz,1.10*sz,.30*sz],top=[-.02*sz,.42*sz,.24*sz],pull=[-.60*sz,.85*sz,.24*sz],gone=[-1.05*sz,1.5*sz,.24*sz],po=[-.03*sz,-.13*sz,-.02*sz];
   let hp=null,pp=rest,pv=true;
-  if(st==1){const u=Math.min(1,(NDS.t+f)/NDPIN);if(u<.4){const e=gss(0,.4,u);hp=[0,1,2].map(i=>L(st0[i],gp[i],e))}else if(u<.6)hp=gp;else{const e=gss(.6,1,u);hp=[0,1,2].map(i=>L(gp[i],end[i],e));pp=hp}}
-  else if(st==2){const e=(NDS.t+f)*.05/.25;if(e<1){hp=[0,1,2].map(i=>L(end[i],far[i],gss(0,1,e)));pp=hp}else pv=false}
+  if(st==1){const t=NDS.t+f;
+   if(t<NDS1)hp=M(start,top,gss(0,NDS1,t));                       // stage 1: the hand comes down on top of the grenade
+   else{const u=(t-NDS1)/(NDPIN-NDS1);if(u<.3)hp=top;else{hp=M(top,pull,gss(.3,1,u));pp=M(rest,[hp[0]+po[0],hp[1]+po[1],hp[2]+po[2]],gss(.3,.5,u))}}}  // stage 2: it takes the pin out
+  else if(st==2){const e=(NDS.t+f)*.05/.3;if(e<1){hp=M(pull,gone,gss(0,1,e));pp=[hp[0]+po[0],hp[1]+po[1],hp[2]+po[2]]}else pv=false}
   else if(st>=3)pv=false;
   h.hand.visible=!!hp;if(hp)h.hand.position.set(hp[0],hp[1],hp[2]);h.pin.visible=pv;h.pin.position.set(pp[0],pp[1],pp[2])}
 function nadeToss(k,pw){if(fight&&rd.st!='fight')return 1;const L=[-Math.sin(yaw)*Math.cos(pit),Math.sin(pit),-Math.cos(yaw)*Math.cos(pit)],e=[P.p[0],P.p[1]+1.5,P.p[2]],sp=.2+pw*.95,v=[L[0]*sp+P.v[0]*.4,L[1]*sp+(pw<1?.1:.14)+P.v[1]*.2,L[2]*sp+P.v[2]*.4];
