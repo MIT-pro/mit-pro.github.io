@@ -1487,7 +1487,7 @@ const MD={gun:'Desert Eagle, AK-47, Barrett M82, HE, flash and smoke | netherite
 function renderMenu(){document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m==gm));document.querySelectorAll('#diffs button').forEach(b=>b.classList.toggle('on',+b.dataset.d==gd));
  $('diffs').style.display=gm=='practice'?'none':'flex';$('mdesc').textContent=MD[gm]}
 function saveM(){try{localStorage.setItem('sdm',JSON.stringify({gm,gd,v:2}))}catch(_){}}
-function setupMode(){if(DRL.on)drillStop();repFlush();MM=null;if(!online)MOD={};const f=gm!='practice';cageFree();arenaBuild(gm=='practice'?0:gm=='mace'||gm=='cart'||gm=='gun'?44:gm=='bow'?32:22);zScale();zArmSet();
+function setupMode(){if(DRL.on)drillStop();repFlush();MM=null;if(!online)MOD={};const f=gm!='practice';cageFree();arenaBuild(gm=='practice'?0:gm=='gun'?64:gm=='mace'||gm=='cart'?44:gm=='bow'?32:22);zScale();zArmSet();
  if(fight&&HB0){HB=HB0.slice();OH=OH0;chest='elytra';HM={HB:null,OH:null};if(MI0)for(let i=0;i<27;i++)MI[i]=MI0[i];fight=0}
  if(f){HB0=HB.slice();OH0=OH;MI0=MI.slice()}
  fight=f?1:0;shieldOn=0;for(const i of[27,30,31,32])gm=='bow'||gm=='cart'||gm=='practice'?GLID.add(i):GLID.delete(i);for(const i of[28,33,34,35,36])gm=='cart'||gm=='practice'?GLID.add(i):GLID.delete(i);zGlintSync();
@@ -2602,50 +2602,79 @@ if(gm=='gun'&&!online)gunBotReset();
 
 // ===== Gun duel terrain: tunnels, houses, hills, walls, cubes, boulders, crates. Hand-placed and not mirrored, so each side of the map plays differently =====
 var GTR=null,GTK=[],NAV=null,GNV={goal:-1,t:-99};
-// floor tiles of the map: sites are paved, the B tunnel has a dark floor, the rest is sand
-function gunFloor(x,z){if(z>=6&&z<=23&&x>=-23&&x<=-16)return 6;if(z>=-13&&z<=9&&((x>=6&&x<=23)||(x>=-23&&x<=-6)))return 5;return 4}
-// CS-style map, smaller: T spawn (south) and CT spawn (north), B tunnels (west), mid with doors, long A and a short cut to A (east).
-// Every wall is solid: no windows or holes anywhere.
+// covered tunnels (x0,z0,x1,z1): all of them are carved out of solid rock with a solid roof
+var GTUN=[[-34,3,-31,35],[-34,17,-3,20],[-24,3,-21,20],[3,22,29,25],[14,3,17,25]];
+// floor tiles: both sites are paved, tunnels have a dark floor, the rest is sand
+function gunFloor(x,z){for(const r of(GTUN||[]))if(x>=r[0]&&x<=r[2]&&z>=r[1]&&z<=r[3])return 6;if(z>=-30&&z<=2&&((x>=14&&x<=35)||(x>=-35&&x<=-14)))return 5;return 4}
+// painted sign on a wall: letter + arrow. nrm = which way the wall face looks (+z,-z,+x,-x), dir = world direction the arrow points (or null)
+function gunSign(g,tx,txt,cx,cy,cz,nrm,dir,w,h){
+ const c=document.createElement('canvas');c.width=512;c.height=Math.round(512*h/w);const q=c.getContext('2d'),H=c.height;
+ q.lineJoin='round';q.font='bold '+Math.round(H*(dir?.82:.7))+'px sans-serif';q.textBaseline='middle';
+ const right=nrm=='+z'?[1,0]:nrm=='-z'?[-1,0]:nrm=='+x'?[0,-1]:[0,1];
+ let ar=0;if(dir){const d=dir[0]*right[0]+dir[1]*right[1];ar=d>0?1:d<0?-1:0}
+ const tw=q.measureText(txt).width,aw=ar?H*.9:0,gp=ar?H*.12:0,tot=tw+aw+gp,x0=(512-tot)/2;
+ const arrow=(x,dirn)=>{const s=H*.9,y=H/2;q.beginPath();if(dirn>0){q.moveTo(x,y-s*.17);q.lineTo(x+s*.5,y-s*.17);q.lineTo(x+s*.5,y-s*.4);q.lineTo(x+s,y);q.lineTo(x+s*.5,y+s*.4);q.lineTo(x+s*.5,y+s*.17);q.lineTo(x,y+s*.17)}else{q.moveTo(x+s,y-s*.17);q.lineTo(x+s*.5,y-s*.17);q.lineTo(x+s*.5,y-s*.4);q.lineTo(x,y);q.lineTo(x+s*.5,y+s*.4);q.lineTo(x+s*.5,y+s*.17);q.lineTo(x+s,y+s*.17)}q.closePath();q.lineWidth=H*.07;q.strokeStyle='#241a10';q.stroke();q.fillStyle='#ffcf40';q.fill()};
+ let x=x0;if(ar<0){arrow(x,-1);x+=aw+gp}
+ q.lineWidth=H*.09;q.strokeStyle='#241a10';q.strokeText(txt,x,H/2+H*.03);q.fillStyle='#ffcf40';q.fillText(txt,x,H/2+H*.03);x+=tw+gp;
+ if(ar>0)arrow(x,1);
+ const t=new T.CanvasTexture(c);t.anisotropy=4;tx.push(t);
+ const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
+ const o={'+z':[0,0,.03,0],'-z':[0,0,-.03,Math.PI],'+x':[.03,0,0,Math.PI/2],'-x':[-.03,0,0,-Math.PI/2]}[nrm];
+ m.position.set(cx+o[0],cy,cz+o[2]);m.rotation.y=o[3];m.renderOrder=3;g.add(m)}
+// CS-style map. T spawn (south), CT spawn (north), three lanes (west tunnels / mid / long A), mid hub with long connectors to each site,
+// tunnels with 3-way junctions, A open with long sightlines and a Heaven balcony, B tight behind a 4 wide choke. Rotating from A to B takes a long walk.
+// Every wall is solid: no holes anywhere.
 function gunTerrain(on){
- if(GTR){S.remove(GTR);zDisp(GTR);GTR=null}GTK.forEach(k=>B.delete(k));GTK=[];NAV=null;GNV.goal=-1;if(!on)return;
+ if(GTR){if(GTR.userData.tx)GTR.userData.tx.forEach(t=>t.dispose());S.remove(GTR);zDisp(GTR);GTR=null}GTK.forEach(k=>B.delete(k));GTK=[];NAV=null;GNV.goal=-1;if(!on||ARR!=64)return;
  const blk=new Map(),set=(x,y,z,t)=>blk.set(x+','+y+','+z,t),
   W=(x0,z0,x1,z1,h,t,y0)=>{y0=y0||0;for(let x=Math.min(x0,x1);x<=Math.max(x0,x1);x++)for(let z=Math.min(z0,z1);z<=Math.max(z0,z1);z++)for(let y=y0;y<y0+h;y++)set(x,y,z,t)},
   WL=(x0,z0,x1,z1,h)=>{W(x0,z0,x1,z1,h,5);W(x0,z0,x1,z1,1,6,h-1)},
   gap=(x0,z0,x1,z1,h)=>{for(let x=Math.min(x0,x1);x<=Math.max(x0,x1);x++)for(let z=Math.min(z0,z1);z<=Math.max(z0,z1);z++)for(let y=0;y<h;y++)blk.delete(x+','+y+','+z)},
   crate=(x,z,w,d,h,y0,t)=>W(x,z,x+w-1,z+d-1,h,t||14,y0);
- // outer walls (9 high) with the two spawn corridors, and the corridor walls out to the pens
- WL(-24,35,-5,35,9);WL(4,35,24,35,9);WL(-24,-35,-5,-35,9);WL(4,-35,24,-35,9);WL(-24,-34,-24,34,9);WL(24,-34,24,34,9);
- WL(-5,36,-5,43,9);WL(4,36,4,43,9);WL(-5,-43,-5,-36,9);WL(4,-43,4,-36,9);
- // T yard wall with three exits: B tunnel, mid, long
- WL(-23,24,23,25,6);gap(-22,24,-18,25,6);gap(-4,24,3,25,6);gap(16,24,23,25,6);
- // B tunnel: covered, 5 wide
- WL(-23,6,-23,23,4);WL(-17,6,-16,23,4);W(-23,6,-16,23,1,6,4);
- // mid: 8 wide, long straight, two side doorways, doors near the top
- WL(-6,-13,-5,23,6);gap(-6,-2,-5,0,3);WL(4,-13,5,23,6);gap(4,-3,5,-1,3);
- WL(-4,-9,3,-8,6);gap(-1,-9,1,-8,3);
- WL(-15,10,-7,10,6);
- // long A: 8 wide, with long doors
- WL(14,10,15,23,6);WL(16,15,23,15,6);gap(19,15,21,15,3);WL(6,10,13,10,6);
- // wall in front of the CT yard with three ramps (B, mid, A)
- WL(-23,-15,23,-14,6);gap(-13,-15,-8,-14,6);gap(-3,-15,2,-14,6);gap(8,-15,13,-14,6);
- // ---- cover
- // T yard
- crate(-16,29,3,2,2);crate(14,28,2,2,2);crate(8,31,2,2,1,0,13);W(-10,28,-10,28,5,9);W(10,28,10,28,5,9);
- // mid
- crate(-1,8,2,2,2);crate(1,-5,2,2,1);crate(-3,-11,2,1,1,0,13);
- // long
- crate(21,7,2,2,3,0,13);crate(17,19,2,2,1);
- // A site: platform with steps, crates
- W(16,-10,16,-7,1,6);W(17,-10,20,-7,2,6);crate(9,-8,2,2,2);crate(9,-5,2,2,1);crate(21,-3,2,2,2);crate(12,2,3,2,2);crate(22,-12,2,2,3,0,13);crate(7,-12,3,2,2);
- // B site: big crate stack, car, low wall, boxes
- crate(-17,-7,3,3,2);crate(-16,-6,2,2,1,2);crate(-22,-3,2,2,2);crate(-11,-10,2,2,3,0,13);crate(-9,0,2,3,2);W(-22,1,-20,1,3,5);W(-14,-2,-11,-1,1,13);
+ // outer walls (9 high), spawn corridors out to the pens
+ WL(-36,50,-5,50,9);WL(4,50,36,50,9);WL(-36,-50,-5,-50,9);WL(4,-50,36,-50,9);WL(-36,-49,-36,49,9);WL(36,-49,36,49,9);
+ WL(-5,51,-5,62,9);WL(4,51,4,62,9);WL(-5,-62,-5,-51,9);WL(4,-62,4,-51,9);
+ // blockers right in front of both spawn corridors: you can never see the other spawn
+ WL(-6,43,5,44,6);WL(-6,-45,5,-44,6);
+ // T yard wall, three exits (4 high so signs fit above): west tunnels, mid, long A
+ WL(-35,34,35,35,6);gap(-34,34,-31,35,4);gap(-2,34,2,35,4);gap(30,34,34,35,4);
+ // rock between the lanes (5 high, tunnels are carved out of it, so the roof is part of the rock)
+ WL(-35,3,-3,33,5);WL(3,3,29,33,5);WL(35,3,35,33,6);
+ for(const r of GTUN)gap(r[0],r[1],r[2],r[3],4);
+ // long A doors
+ WL(30,12,34,12,6);gap(31,12,33,12,3);
+ // mid doors
+ WL(-2,-23,2,-22,6);gap(-1,-23,1,-22,3);
+ // thick walls between mid and the sites with a 4 wide, 10 long connector hallway each (A's is up north, B's is down south, so rotating means a long walk)
+ WL(-13,-31,-3,2,6);WL(3,-31,13,2,6);gap(-13,-4,-3,-1,4);gap(3,-20,13,-17,4);
+ // wall in front of the CT yard with three ramps: B, mid, A
+ WL(-35,-32,35,-31,6);gap(-30,-32,-26,-31,4);gap(-2,-32,2,-31,4);gap(18,-32,22,-31,4);
+ // B: a wall splits the hall (where the tunnels come out) from the site, one 4 wide choke
+ WL(-35,-7,-21,-6,6);WL(-16,-7,-14,-6,6);
+ // Heaven: balcony over the A site (stairs from the west side)
+ W(28,-30,28,-24,1,6);W(29,-30,29,-24,2,6);W(30,-30,35,-24,3,6);
+ // ---- cover (about 2 blocks high; 1 block high ones can be jumped)
+ crate(-24,38,3,2,2);crate(21,38,3,2,2);crate(-13,40,2,2,1,0,13);crate(12,40,2,2,1,0,13);W(-10,37,-10,37,5,9);W(9,37,9,37,5,9);
+ crate(0,28,2,2,2);crate(-2,8,2,2,2);crate(1,-8,2,2,1,0,13);crate(-2,-17,2,2,2);
+ crate(31,8,2,2,3,0,13);crate(33,22,2,2,1);
+ // A: open, long sightlines. default platform, a few boxes
+ W(24,-12,24,-8,1,6);W(25,-12,29,-8,2,6);crate(17,-3,2,2,2);crate(20,-18,3,2,2);crate(28,-1,2,2,2);crate(16,-25,2,3,2);crate(31,-14,2,2,1);
+ // B: tight. hall cover and a big stack in the site
+ crate(-28,-2,2,2,2);crate(-18,0,2,2,1);crate(-30,-18,3,3,2);crate(-29,-17,1,1,1,2);crate(-20,-14,2,2,2);crate(-34,-12,2,2,2,0,13);W(-34,-28,-31,-28,3,5);crate(-18,-25,2,2,2);
  // CT yard
- crate(-18,-25,3,2,2);crate(15,-22,2,3,2);W(-9,-21,-9,-21,5,9);W(9,-21,9,-21,5,9);crate(-3,-30,2,2,1,0,13);
- // keep the pens, the corridor and the spawn mouths clear
- for(const k of[...blk.keys()]){const[x,y,z]=k.split(',').map(Number);if(Math.abs(z)>=36&&x>=-4&&x<=3)blk.delete(k)}
+ crate(-26,-40,3,2,2);crate(22,-38,2,3,2);W(-12,-36,-12,-36,5,9);W(12,-36,12,-36,5,9);crate(-4,-40,2,2,1,0,13);crate(6,-39,2,2,2);
+ for(const k of[...blk.keys()]){const[x,y,z]=k.split(',').map(Number);if(Math.abs(z)>=51&&x>=-4&&x<=3)blk.delete(k)}
  const by={};for(const[k,t]of blk){B.set(k,t);GTK.push(k);(by[t]=by[t]||[]).push(k.split(',').map(Number))}
- const g=new T.Group(),mx=new T.Matrix4();for(const t in by){const L=by[t],im=new T.InstancedMesh(new T.BoxGeometry(1,1,1),AMT[t],L.length);L.forEach((q,i)=>{mx.setPosition(q[0]+.5,q[1]+.5,q[2]+.5);im.setMatrixAt(i,mx)});im.frustumCulled=false;g.add(im)}
- S.add(g);GTR=g}
+ const g=new T.Group(),mx=new T.Matrix4(),tx=[];for(const t in by){const L=by[t],im=new T.InstancedMesh(new T.BoxGeometry(1,1,1),AMT[t],L.length);L.forEach((q,i)=>{mx.setPosition(q[0]+.5,q[1]+.5,q[2]+.5);im.setMatrixAt(i,mx)});im.frustumCulled=false;g.add(im)}
+ // painted signs: A is east (right when you leave the T spawn), B is west
+ const E=[1,0],Wd=[-1,0];
+ gunSign(g,tx,'B',-3,4.2,45,'+z',Wd,5.5,2.4);gunSign(g,tx,'A',3,4.2,45,'+z',E,5.5,2.4);                  // T blocker, facing the T spawn
+ gunSign(g,tx,'B',-32.5,5,36,'+z',null,3.6,1.8);gunSign(g,tx,'MID',0,5,36,'+z',null,4.4,1.8);gunSign(g,tx,'A',32,5,36,'+z',null,3.6,1.8); // over the three exits
+ gunSign(g,tx,'B',-3,4.5,-45,'-z',Wd,5.5,2.4);gunSign(g,tx,'A',3,4.5,-45,'-z',E,5.5,2.4);                // CT blocker, facing the CT spawn
+ gunSign(g,tx,'B',-28,5,-32,'-z',null,3.6,1.8);gunSign(g,tx,'A',20,5,-32,'-z',null,3.6,1.8);             // over the CT ramps
+ gunSign(g,tx,'B',-20,4.5,-30,'+z',null,6,3);gunSign(g,tx,'A',26.5,4.5,-30,'+z',null,6,3);                 // big letters inside the sites
+ gunSign(g,tx,'B',-2,5,-2,'+x',Wd,2.6,1.6);gunSign(g,tx,'A',3,5,-18,'-x',E,2.6,1.6);                    // above the connector hallways, seen from mid
+ g.userData.tx=tx;S.add(g);GTR=g}
 // walking graph for the bot: every spot a player can stand on, 8 directions, steps up of 1 block and drops of up to 3
 function gunNavBuild(){const off=ARR+3,W=off*2+1,ys=new Array(W*W);for(let cx=0;cx<W;cx++)for(let cz=0;cz<W;cz++){const x=cx-off,z=cz-off,L=[];if(Math.hypot(x+.5,z+.5)<ARR-1.5)for(let y=0;y<=9;y++)if(B.has(x+','+(y-1)+','+z)&&!B.has(x+','+y+','+z)&&!B.has(x+','+(y+1)+','+z))L.push(y);ys[cx*W+cz]=L}
  NAV={off,W,ys,dist:new Int16Array(W*W*10),q:new Int32Array(W*W*10)}}
