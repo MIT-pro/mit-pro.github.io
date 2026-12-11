@@ -2602,8 +2602,8 @@ if(gm=='gun'&&!online)gunBotReset();
 
 // ===== Gun duel terrain: tunnels, houses, hills, walls, cubes, boulders, crates. Hand-placed and not mirrored, so each side of the map plays differently =====
 var GTR=null,GTK=[],NAV=null,GNV={goal:-1,t:-99};
-// covered tunnels (x0,z0,x1,z1): all of them are carved out of solid rock with a solid roof
-var GTUN=[[-34,3,-31,35],[-34,17,-3,20],[-24,3,-21,20],[3,22,29,25],[14,3,17,25]];
+// covered tunnels (x0,z0,x1,z1): all of them are carved out of solid rock with a solid roof. West network: a short mouth into junction 1 (up / lower tunnel / out), then long winding tunnels to B and to mid, junction 3 gives a second way into B
+var GTUN=[[-34,29,-31,35],[-34,22,-31,28],[-34,19,-25,22],[-28,3,-25,22],[-34,29,-17,32],[-20,15,-17,32],[-20,15,-3,18],[-20,3,-17,14],[3,22,29,25],[14,3,17,25]];
 // floor tiles: both sites are paved, tunnels have a dark floor, the rest is sand
 function gunFloor(x,z){for(const r of(GTUN||[]))if(x>=r[0]&&x<=r[2]&&z>=r[1]&&z<=r[3])return 6;if(z>=-30&&z<=2&&((x>=14&&x<=35)||(x>=-35&&x<=-14)))return 5;return 4}
 // painted sign on a wall: letter + arrow. nrm = which way the wall face looks (+z,-z,+x,-x), dir = world direction the arrow points (or null)
@@ -2633,7 +2633,7 @@ function gunTerrain(on){
   crate=(x,z,w,d,h,y0,t)=>W(x,z,x+w-1,z+d-1,h,t||14,y0);
  // outer walls (9 high), spawn corridors out to the pens
  WL(-36,50,-5,50,9);WL(4,50,36,50,9);WL(-36,-50,-5,-50,9);WL(4,-50,36,-50,9);WL(-36,-49,-36,49,9);WL(36,-49,36,49,9);
- WL(-5,51,-5,62,9);WL(4,51,4,62,9);WL(-5,-62,-5,-51,9);WL(4,-62,4,-51,9);
+ WL(-5,51,-5,66,9);WL(4,51,4,66,9);WL(-5,-66,-5,-51,9);WL(4,-66,4,-51,9);
  // blockers right in front of both spawn corridors: you can never see the other spawn
  WL(-6,43,5,44,6);WL(-6,-45,5,-44,6);
  // T yard wall, three exits (4 high so signs fit above): west tunnels, mid, long A
@@ -2663,7 +2663,7 @@ function gunTerrain(on){
  crate(-28,-2,2,2,2);crate(-18,0,2,2,1);crate(-30,-18,3,3,2);crate(-29,-17,1,1,1,2);crate(-20,-14,2,2,2);crate(-34,-12,2,2,2,0,13);W(-34,-28,-31,-28,3,5);crate(-18,-25,2,2,2);
  // CT yard
  crate(-26,-40,3,2,2);crate(22,-38,2,3,2);W(-12,-36,-12,-36,5,9);W(12,-36,12,-36,5,9);crate(-4,-40,2,2,1,0,13);crate(6,-39,2,2,2);
- for(const k of[...blk.keys()]){const[x,y,z]=k.split(',').map(Number);if(Math.abs(z)>=51&&x>=-4&&x<=3)blk.delete(k)}
+ for(const k of[...blk.keys()]){const[x,y,z]=k.split(',').map(Number);if((Math.abs(z)>=51&&x>=-4&&x<=3)||Math.hypot(x+.5,z+.5)>ARR+.2)blk.delete(k)}
  const by={};for(const[k,t]of blk){B.set(k,t);GTK.push(k);(by[t]=by[t]||[]).push(k.split(',').map(Number))}
  const g=new T.Group(),mx=new T.Matrix4(),tx=[];for(const t in by){const L=by[t],im=new T.InstancedMesh(new T.BoxGeometry(1,1,1),AMT[t],L.length);L.forEach((q,i)=>{mx.setPosition(q[0]+.5,q[1]+.5,q[2]+.5);im.setMatrixAt(i,mx)});im.frustumCulled=false;g.add(im)}
  // painted signs: A is east (right when you leave the T spawn), B is west
