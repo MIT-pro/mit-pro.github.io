@@ -1,4 +1,4 @@
-# Spear & Mace Dojo
+# MCDuels
 
 A Minecraft-style PvP game that runs in your browser.
 
