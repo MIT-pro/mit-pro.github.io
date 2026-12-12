@@ -2639,7 +2639,7 @@ function gunTerrain(on){
   if(ex){B.set(k,t);GTK.push(k)}}
  const g=new T.Group();for(const[m,q]of mats){const ge=new T.BufferGeometry();ge.setAttribute('position',new T.Float32BufferAttribute(q.p,3));ge.setAttribute('normal',new T.Float32BufferAttribute(q.n,3));ge.setAttribute('uv',new T.Float32BufferAttribute(q.u,2));ge.setIndex(q.i);const me=new T.Mesh(ge,m);me.frustumCulled=false;g.add(me)}
  S.add(g);GTR=g;
- GSP={t:{x:16.5,y:-5,z:16.5,yaw:0},c:{x:-2.5,y:0,z:-32.5,yaw:Math.PI}}}
+ GSP={t:{x:7.5,y:4,z:-35.5,yaw:0},c:{x:-6.5,y:-5,z:22.5,yaw:Math.PI}}}
 {const _rr=resetRound;resetRound=function(f){_rr(f);if(gm=='gun'&&GSP&&GTR){const a=(online&&mpRole==2)?GSP.c:GSP.t,b=(online&&mpRole==2)?GSP.t:GSP.c;P.p=[a.x,a.y,a.z];P.pp=P.p.slice();yaw=a.yaw;N.p=[b.x,b.y,b.z];N.pp=N.p.slice();BT.yaw=b.yaw}}}
 // walking graph for the bot: every spot a player can stand on, 8 directions, steps up of 1 block and drops of up to 3
 function gunNavBuild(){const off=ARR+3,W=off*2+1,ys=new Array(W*W);for(let cx=0;cx<W;cx++)for(let cz=0;cz<W;cz++){const x=cx-off,z=cz-off,L=[];if(Math.hypot(x+.5,z+.5)<ARR-1.5)for(let y=-8;y<=11;y++)if(B.has(x+','+(y-1)+','+z)&&!B.has(x+','+y+','+z)&&!B.has(x+','+(y+1)+','+z))L.push(y);ys[cx*W+cz]=L}
