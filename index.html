@@ -2658,7 +2658,7 @@ function gunNavStep(){if(!NAV)gunNavBuild();const n=NAV,W=n.W,off=n.off,g=gunNav
  for(const[dx,dz]of GDIR){const nx=cx+dx,nz=cz+dz;if(nx<0||nz<0||nx>=W||nz>=W)continue;const L=n.ys[nx*W+nz];if(!L)continue;
   for(const y2 of L){if(y2<y-3||y2>y+1)continue;const id=(nx*W+nz)*20+y2+8;if(d[id]<0||d[id]>=best)continue;if(!gunNavOK(cx-off,cz-off,y,dx,dz,y2))continue;best=d[id];r=[nx-off+.5,nz-off+.5,y2]}}
  return r}
-{const _sm=setupMode;setupMode=function(){_sm();gunTerrain(gm=='gun')}}
+{const _sm=setupMode;setupMode=function(){_sm();gunTerrain(gm=='gun');if(gm=='gun'&&GSP&&GTR&&fight)resetRound(1)}}
 {const _ro=repOpen;repOpen=async function(id){await _ro(id);if(REP.on)gunTerrain(REP.d.gm=='gun')}}
 gunMapLoad();if(gm=='gun'&&ARR){const R0=ARR;ARR=0;arenaBuild(R0)}
 gunTerrain(gm=='gun'&&!online);
@@ -2772,4 +2772,7 @@ function gunGlint(gg){if(gg===GGL.on)return;GGL.on=gg;if(!GGL.l){GGL.l=[];for(co
 function gunSmokeMesh(t){let s=(t.s*9301+49297)%233280;const r=()=>(s=(s*9301+49297)%233280)/233280,gp=new T.Group(),mt=new T.MeshBasicMaterial({color:0xbfc4cb,transparent:true,opacity:.95,side:T.DoubleSide});
  for(let i=0;i<34;i++){const m=new T.Mesh(SMG,mt),rr2=1.1+r()*1.1,a=r()*6.283,u=r()*2-1,q=Math.sqrt(1-u*u),d=r()*2.4;m.scale.setScalar(rr2);m.position.set(Math.cos(a)*q*d,Math.abs(u)*d*.55+.4,Math.sin(a)*q*d);gp.add(m)}gp.userData.mt=mt;gp.scale.setScalar(.01);return gp}
 function gunSmokeAge(g,age){const sc=Math.min(1,age/14),f=age>310?Math.max(0,(360-age)/50):1;g.scale.setScalar(Math.max(.01,sc));g.userData.mt.opacity=.95*f}
+
+// the first round was set up before the map existed (saved gun mode): set it up again now that the map and the spawns are there
+if(gm=='gun'&&GSP&&GTR&&fight&&!online)resetRound(1);
 </script></body></html>
